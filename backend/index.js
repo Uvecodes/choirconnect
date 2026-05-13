@@ -70,7 +70,7 @@ const ALLOWED_ORIGINS = process.env.FRONTEND_ORIGIN.split(',').map((o) => o.trim
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin && !IS_PROD) return callback(null, true);
+      if (!origin) return callback(null, true);
       if (ALLOWED_ORIGINS.includes(origin)) return callback(null, true);
       callback(new Error(`CORS: origin '${origin}' not allowed`));
     },
