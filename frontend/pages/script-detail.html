@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Script — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/script-detail.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <script src="../js/config.js"></script>
+  <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+
+<body class="script-detail-page">
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="../index.html" class="navbar__brand" aria-label="ChoirConnect home">
+        <span class="navbar__logo-note" aria-hidden="true">𝄞</span>
+        <span class="navbar__logo">ChoirConnect</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+        <a href="dashboard.html" class="navbar__link">Dashboard</a>
+        <a href="browse.html" class="navbar__link">Browse</a>
+        <a href="upload.html" class="navbar__link">Upload</a>
+        
+        <a href="support.html" class="navbar__link navbar__link--cta">♥ Support</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="login.html" id="nav-login" class="btn btn-ghost btn--sm">Sign In</a>
+        <a href="register.html" id="nav-register" class="btn btn-primary btn--sm">Join Free</a>
+        <div id="nav-user-menu" class="hidden flex items-center gap-3">
+          <a href="dashboard.html" class="btn btn-ghost btn--sm" id="nav-username">My Scripts</a>
+          <button class="btn btn-ghost btn--sm btn--icon" onclick="CV.logout()" title="Sign out" aria-label="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="script-detail-body" id="main-content">
+    <div id="content-loading" class="script-detail-loading">
+      <div class="script-detail-loading__icon" aria-hidden="true">𝄞</div>
+      <p>Loading script…</p>
+    </div>
+
+    <div id="content-error" class="script-detail-error" hidden>
+      <div class="script-detail-error__icon" aria-hidden="true">♩</div>
+      <h2>Script not found</h2>
+      <p>This script may have been removed or the link is invalid.</p>
+      <a href="browse.html" class="btn btn-primary" style="margin-top: var(--space-4);">Browse Scripts</a>
+    </div>
+
+    <div id="content-script" hidden>
+      <nav class="script-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>›</span>
+        <a href="browse.html">Browse</a>
+        <span>›</span>
+        <span id="breadcrumb-title">Script</span>
+      </nav>
+
+      <div class="script-detail-main">
+        <div class="script-detail-left">
+          <h1 class="script-detail-title" id="script-title"></h1>
+          <p class="script-detail-attribution" id="script-attribution"></p>
+          <div class="script-detail-badges" id="script-badges"></div>
+          <p class="script-detail-description" id="script-description"></p>
+          <div class="script-detail-filebar" id="script-filebar"></div>
+          <div class="script-detail-stats" id="script-stats"></div>
+          <div class="script-detail-uploader" id="script-uploader"></div>
+          <button type="button" class="script-detail-report" id="btn-report">Report this script</button>
+        </div>
+
+        <div class="script-detail-sidebar">
+          <div class="script-detail-action-card">
+            <h2 class="script-detail-action-card__title">Download</h2>
+            <button type="button" class="btn btn-primary btn-download" id="btn-download">
+              Download Script
+            </button>
+            <div class="script-detail-actions-row">
+              <button type="button" class="btn btn-secondary" id="btn-bookmark" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+                </svg>
+                Save
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-share">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+                </svg>
+                Share
+              </button>
+            </div>
+            <div class="script-detail-preview" id="preview-container">
+              <div class="script-detail-preview-placeholder" id="preview-placeholder">
+                <div class="script-detail-preview-placeholder__icon">📄</div>
+                <p>PDF preview will appear here</p>
+              </div>
+              <canvas id="preview-canvas" style="display:none"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="script-detail-related" id="section-more" aria-labelledby="more-heading">
+        <h2 class="script-detail-related__title" id="more-heading">More by <span id="more-username"></span></h2>
+        <div class="script-detail-related-grid" id="more-grid"></div>
+      </section>
+
+      <section class="script-detail-related" id="section-similar" aria-labelledby="similar-heading">
+        <h2 class="script-detail-related__title" id="similar-heading">Similar Scripts</h2>
+        <div class="script-detail-related-grid" id="similar-grid"></div>
+      </section>
+
+      <!-- ── Reviews ───────────────────────────────────────────────────────── -->
+      <section class="sd-reviews" id="sd-reviews" aria-labelledby="reviews-heading">
+        <div class="sd-comments-header">
+          <h2 class="sd-comments-title">Reviews <span id="review-count"></span></h2>
+        </div>
+
+        <!-- Review form (shown when authenticated and no existing review) -->
+        <form class="sd-review-form" id="review-form" aria-label="Write a review" style="display:none;">
+          <div class="sd-review-form__stars">
+            <span class="sd-review-form__label">Your rating</span>
+            <div class="review-star-picker" id="review-star-picker" role="group" aria-label="Star rating"></div>
+          </div>
+          <textarea
+            id="review-body"
+            class="sd-comment-textarea"
+            placeholder="Share your experience with this script — what worked well, what you'd improve…"
+            maxlength="2000"
+            rows="4"
+            aria-label="Review text"
+          ></textarea>
+          <div class="sd-comment-form__footer">
+            <button type="submit" class="btn btn-primary btn--sm" id="review-submit">
+              <span class="btn-text">Submit Review</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Login prompt -->
+        <p class="sd-comment-login" id="review-login-prompt" style="display:none;">
+          <a href="login.html">Sign in</a> to write a review.
+        </p>
+
+        <!-- Review list -->
+        <div class="sd-review-list" id="review-list" aria-live="polite"></div>
+
+        <div class="sd-comment-more hidden" id="review-more">
+          <button type="button" class="btn btn-ghost btn--sm" id="review-load-more">
+            Load more reviews
+          </button>
+        </div>
+      </section>
+
+      <!-- ── Ratings & Comments ──────────────────────────────────────────────── -->
+      <section class="sd-engage" id="sd-engage" aria-label="Ratings and comments">
+
+        <!-- Star rating widget -->
+        <div class="sd-rating" id="sd-rating">
+          <p class="sd-rating__label">Rate this script</p>
+          <div class="sd-rating__stars" id="rating-stars" role="group" aria-label="Star rating"></div>
+          <p class="sd-rating__summary" id="rating-summary"></p>
+        </div>
+
+        <!-- Comments heading -->
+        <div class="sd-comments-header">
+          <h2 class="sd-comments-title">Comments <span id="comment-count"></span></h2>
+        </div>
+
+        <!-- Comment form (shown when authenticated) -->
+        <form class="sd-comment-form" id="comment-form" aria-label="Add a comment" style="display:none;">
+          <div class="sd-comment-form__avatar" id="form-avatar" aria-hidden="true"></div>
+          <div class="sd-comment-form__body">
+            <textarea
+              id="comment-body"
+              class="sd-comment-textarea"
+              placeholder="Share your thoughts on this script…"
+              maxlength="1000"
+              rows="3"
+              aria-label="Comment text"
+            ></textarea>
+            <div class="sd-comment-form__footer">
+              <span class="sd-comment-char" id="comment-char">0 / 1000</span>
+              <button type="submit" class="btn btn-primary btn--sm" id="comment-submit">
+                <span class="btn-text">Post</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Login prompt (shown when not authenticated) -->
+        <p class="sd-comment-login" id="comment-login-prompt" style="display:none;">
+          <a href="login.html">Sign in</a> to leave a comment.
+        </p>
+
+        <!-- Comment list -->
+        <div class="sd-comment-list" id="comment-list" aria-live="polite"></div>
+
+        <!-- Load more -->
+        <div class="sd-comment-more hidden" id="comment-more">
+          <button type="button" class="btn btn-ghost btn--sm" id="comment-load-more">
+            Load more comments
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/script-detail.js"></script>
+  <script src="../js/pwa-install.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const scriptId = CV.getScriptIdFromUrl();
+      if (!scriptId) {
+        document.getElementById('content-loading').hidden = true;
+        document.getElementById('content-error').hidden = false;
+        document.getElementById('content-error').querySelector('h2').textContent = 'Invalid link';
+        document.getElementById('content-error').querySelector('p').textContent = 'No script ID provided.';
+        return;
+      }
+
+      let script = null;
+      let isBookmarked = false;
+
+      CV.updateNavAuthState();
+      CV.initNavScroll(document.getElementById('navbar'), 60);
+
+      // PDF.js worker
+      if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+      }
+
+      loadScript();
+
+      async function loadScript() {
+        try {
+          script = await CV.fetchScript(scriptId);
+        } catch (err) {
+          document.getElementById('content-loading').hidden = true;
+          document.getElementById('content-error').hidden = false;
+          return;
+        }
+
+        document.getElementById('content-loading').hidden = true;
+        document.getElementById('content-script').hidden = false;
+
+        renderScript();
+        await loadBookmarkState();
+        loadRelated();
+        loadPdfPreview();
+        CV.initRating(scriptId);
+        CV.initReviews(scriptId);
+        CV.initComments(scriptId);
+      }
+
+      function renderScript() {
+        const p = script.profiles ?? {};
+        const composer = script.composer || '';
+        const arranger = script.arranger || '';
+        let attribution = [];
+        if (composer) attribution.push(`Composer: ${CV.escapeHtml(composer)}`);
+        if (arranger) attribution.push(`Arranger: ${CV.escapeHtml(arranger)}`);
+        if (attribution.length) attribution = attribution.join(' · ');
+
+        document.getElementById('breadcrumb-title').textContent = script.title;
+        document.getElementById('script-title').textContent = script.title;
+        document.getElementById('script-attribution').textContent = attribution || '';
+        document.getElementById('script-attribution').style.display = attribution ? '' : 'none';
+
+        const badges = [
+          script.voice_type,
+          script.genre,
+          script.occasion && script.occasion !== 'General' ? script.occasion : null,
+          script.language && script.language.toLowerCase() !== 'english' ? script.language : null,
+        ].filter(Boolean);
+        document.getElementById('script-badges').innerHTML = badges.map(b => CV.renderBadge(b)).join('');
+
+        document.getElementById('script-description').textContent = script.description || 'No description.';
+        document.getElementById('script-description').style.display = script.description ? '' : 'none';
+
+        const fileType = (script.file_type || 'pdf').toUpperCase();
+        document.getElementById('script-filebar').innerHTML = `
+          <span class="script-detail-filebar__icon">${fileType === 'PDF' ? '📄' : '📝'}</span>
+          <div class="script-detail-filebar__meta">
+            <span>${fileType}</span>
+            <span> · </span>
+            <span>${CV.formatFileSize(script.file_size_bytes)}</span>
+            <span> · </span>
+            <span>${CV.formatDate(script.created_at)}</span>
+          </div>
+        `;
+
+        document.getElementById('script-stats').innerHTML = `
+          <span title="Downloads">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            ${CV.formatNumber(script.downloads ?? 0)} downloads
+          </span>
+        `;
+
+        const username = p.username || 'unknown';
+        const scriptCount = p.script_count ?? '—'; // API may not return this
+        document.getElementById('script-uploader').innerHTML = `
+          <div class="script-detail-uploader__avatar">
+            ${p.avatar_url
+              ? `<img src="${CV.escapeHtml(p.avatar_url)}" alt="">`
+              : CV.escapeHtml(String(username).charAt(0).toUpperCase())}
+          </div>
+          <div class="script-detail-uploader__info">
+            <a href="../profile.html?username=${CV.escapeHtml(username)}" class="script-detail-uploader__name">
+              ${CV.escapeHtml(p.full_name || username)}
+            </a>
+            <p class="script-detail-uploader__meta">
+              <a href="../profile.html?username=${CV.escapeHtml(username)}" class="script-detail-uploader__link">@${CV.escapeHtml(username)}</a>
+            </p>
+          </div>
+        `;
+
+        document.getElementById('more-username').textContent = username;
+
+        // Download button
+        const btnDownload = document.getElementById('btn-download');
+        if (CV.isAuthenticated()) {
+          btnDownload.textContent = 'Download Script';
+          btnDownload.onclick = () => handleDownload();
+        } else {
+          btnDownload.textContent = 'Login to Download';
+          btnDownload.onclick = () => { window.location.href = `login.html?next=${encodeURIComponent(window.location.href)}`; };
+        }
+
+        // Bookmark button
+        const btnBookmark = document.getElementById('btn-bookmark');
+        if (CV.isAuthenticated()) {
+          btnBookmark.disabled = false;
+          btnBookmark.onclick = () => handleBookmark();
+        }
+
+        document.getElementById('btn-share').onclick = () => CV.handleShare();
+
+        document.getElementById('btn-report').onclick = () => {
+          CV.showToast('info', 'Report', 'Report feature coming soon.', 3000);
+        };
+      }
+
+      async function loadBookmarkState() {
+        if (!CV.isAuthenticated()) return;
+        try {
+          const data = await CV.api.users.getMyBookmarks({ limit: 200 });
+          const list = data?.bookmarks ?? [];
+          isBookmarked = list.some(b => b.script?.id === scriptId);
+          updateBookmarkButton();
+        } catch {}
+      }
+
+      function updateBookmarkButton() {
+        const btn = document.getElementById('btn-bookmark');
+        if (!btn) return;
+        btn.classList.toggle('is-active', isBookmarked);
+        btn.querySelector('svg').setAttribute('fill', isBookmarked ? 'currentColor' : 'none');
+        btn.innerHTML = (isBookmarked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>Saved' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>Save');
+      }
+
+      async function handleDownload() {
+        const btn = document.getElementById('btn-download');
+        btn.disabled = true;
+        try {
+          await CV.downloadScript(scriptId);
+          CV.showToast('success', 'Download started', 'Your file should open in a new tab.', 3000);
+          script.downloads = (script.downloads || 0) + 1;
+          document.getElementById('script-stats').querySelector('span').innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            ${CV.formatNumber(script.downloads)} downloads
+          `;
+        } catch (err) {
+          CV.showToast('error', 'Download failed', err.message, 4000);
+        }
+        btn.disabled = false;
+      }
+
+      async function handleBookmark() {
+        try {
+          isBookmarked = await CV.toggleBookmark(scriptId, isBookmarked);
+          updateBookmarkButton();
+          CV.showToast('success', isBookmarked ? 'Saved' : 'Removed', isBookmarked ? 'Added to your saved scripts.' : 'Removed from saved.', 2000);
+        } catch (err) {
+          CV.showToast('error', 'Bookmark', err.message, 4000);
+        }
+      }
+
+      async function loadRelated() {
+        const username = script.profiles?.username;
+        if (username) {
+          try {
+            const { scripts: moreScripts, total: userTotal } = await CV.fetchMoreByUser(username, scriptId);
+            const grid = document.getElementById('more-grid');
+            grid.innerHTML = moreScripts.length ? moreScripts.map(s => buildRelatedCard(s, username)).join('') : '<p class="script-detail-card__meta" style="grid-column:1/-1">No other scripts from this user.</p>';
+            const uploaderMeta = document.querySelector('.script-detail-uploader__meta');
+            if (uploaderMeta && userTotal > 0) {
+              const link = uploaderMeta.querySelector('a');
+              if (link) {
+                uploaderMeta.innerHTML = `<a href="../profile.html?username=${CV.escapeHtml(username)}" class="script-detail-uploader__link">@${CV.escapeHtml(username)}</a> · ${CV.formatNumber(userTotal)} script${userTotal === 1 ? '' : 's'} uploaded`;
+              }
+            }
+          } catch (err) {
+            document.getElementById('section-more').style.display = 'none';
+          }
+        } else {
+          document.getElementById('section-more').style.display = 'none';
+        }
+
+        try {
+          const similar = await CV.fetchSimilarScripts(script.genre, script.voice_type, scriptId);
+          const grid = document.getElementById('similar-grid');
+          grid.innerHTML = similar.length ? similar.map(s => buildRelatedCard(s)).join('') : '<p class="script-detail-card__meta" style="grid-column:1/-1">No similar scripts found.</p>';
+        } catch (err) {
+          document.getElementById('section-similar').style.display = 'none';
+        }
+      }
+
+      function buildRelatedCard(s, knownUsername) {
+        const p = s.profiles ?? {};
+        const composer = s.composer ? CV.escapeHtml(s.composer) : '';
+        const uname = knownUsername || p.username || '';
+        return `
+          <a href="script-detail.html?id=${CV.escapeHtml(s.id)}" class="script-detail-card">
+            <div class="script-detail-card__thumb">
+              <span class="script-detail-card__filetype">${CV.escapeHtml((s.file_type || 'PDF').toUpperCase())}</span>
+            </div>
+            <div class="script-detail-card__body">
+              <h3 class="script-detail-card__title">${CV.escapeHtml(s.title)}</h3>
+              <p class="script-detail-card__meta">${composer ? composer + ' · ' : ''}${uname ? '@' + CV.escapeHtml(uname) : ''}</p>
+            </div>
+          </a>
+        `;
+      }
+
+      async function loadPdfPreview() {
+        if (script.file_type !== 'pdf' || !script.file_url) {
+          document.getElementById('preview-placeholder').innerHTML = `
+            <div class="script-detail-preview-placeholder__icon">📄</div>
+            <p>${script.file_type === 'doc' || script.file_type === 'docx' ? 'DOCX preview not available' : 'No preview'}</p>
+          `;
+          return;
+        }
+
+        const canvas = document.getElementById('preview-canvas');
+        const placeholder = document.getElementById('preview-placeholder');
+        try {
+          if (typeof pdfjsLib !== 'undefined') {
+            await CV.renderPdfFirstPage(script.file_url, canvas, { scale: 1.2 });
+            placeholder.style.display = 'none';
+            canvas.style.display = 'block';
+          }
+        } catch (err) {
+          console.warn('[script-detail] PDF preview failed:', err);
+          placeholder.innerHTML = `
+            <div class="script-detail-preview-placeholder__icon">📄</div>
+            <p>Preview unavailable (CORS or loading error)</p>
+          `;
+        }
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

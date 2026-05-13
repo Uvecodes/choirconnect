@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your ChoirConnect dashboard — scripts, bookmarks, downloads, profile. ChoirConnect." />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Dashboard — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <script src="../js/config.js"></script>
+</head>
+<body class="dashboard-page">
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="../index.html" class="navbar__brand" aria-label="ChoirConnect home">
+        <span class="navbar__logo-note" aria-hidden="true">𝄞</span>
+        <span class="navbar__logo">ChoirConnect</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+         <a href="dashboard.html" class="navbar__link">Dashboard</a>
+        <a href="browse.html" class="navbar__link">Browse</a>
+        <a href="upload.html" class="navbar__link">Upload</a>
+        <!-- <a href="../index.html#features" class="navbar__link">Features</a> -->
+        <a href="support.html" class="navbar__link navbar__link--cta">♥ Support</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="dashboard.html" class="btn btn-ghost btn--sm" id="nav-username">Dashboard</a>
+        <button type="button" class="btn btn-ghost btn--sm btn--icon" onclick="CV.logout()" title="Sign out" aria-label="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-body">
+    <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+      <div class="dashboard-sidebar__user">
+        <div class="dashboard-sidebar__avatar-wrap">
+          <div class="dashboard-sidebar__avatar" id="sidebar-avatar" role="img" aria-label="User avatar">
+            <span id="sidebar-avatar-initial">?</span>
+          </div>
+          <div class="dashboard-sidebar__avatar-overlay" id="sidebar-avatar-upload" title="Change avatar" aria-label="Change avatar">
+            <input type="file" id="avatar-file-input" accept="image/*" hidden />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          </div>
+        </div>
+        <p class="dashboard-sidebar__name" id="sidebar-full-name">—</p>
+        <p class="dashboard-sidebar__username" id="sidebar-username">@—</p>
+      </div>
+      <nav class="dashboard-sidebar__nav">
+        <button type="button" class="dashboard-sidebar__link is-active" data-tab="scripts" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          My Scripts
+        </button>
+        <button type="button" class="dashboard-sidebar__link" data-tab="bookmarks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          Bookmarks
+        </button>
+        <button type="button" class="dashboard-sidebar__link" data-tab="downloads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download History
+        </button>
+        <button type="button" class="dashboard-sidebar__link" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile Settings
+        </button>
+      </nav>
+      <a href="upload.html" class="btn btn-primary dashboard-sidebar__link dashboard-sidebar__upload">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        Upload New Script
+      </a>
+    </aside>
+
+    <main class="dashboard-main">
+      <section class="dashboard-tab is-active" id="tab-scripts" aria-labelledby="heading-scripts">
+        <h1 class="heading-section" id="heading-scripts">My Scripts</h1>
+        <div class="dashboard-stats" id="scripts-stats">
+          <div class="dashboard-stat"><div class="dashboard-stat__value" id="stat-total-scripts">—</div><div class="dashboard-stat__label">Total Scripts</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat__value" id="stat-total-downloads">—</div><div class="dashboard-stat__label">Total Downloads</div></div>
+          <div class="dashboard-stat"><div class="dashboard-stat__value" id="stat-total-bookmarks">—</div><div class="dashboard-stat__label">Bookmarks Received</div></div>
+        </div>
+        <div class="dashboard-script-list" id="scripts-list" role="list"></div>
+      </section>
+
+      <section class="dashboard-tab" id="tab-bookmarks" aria-labelledby="heading-bookmarks">
+        <h1 class="heading-section" id="heading-bookmarks">Bookmarks</h1>
+        <div class="dashboard-bookmarks-grid" id="bookmarks-grid" role="list"></div>
+      </section>
+
+      <section class="dashboard-tab" id="tab-downloads" aria-labelledby="heading-downloads">
+        <h1 class="heading-section" id="heading-downloads">Download History</h1>
+        <div class="dashboard-downloads-list" id="downloads-list" role="list"></div>
+      </section>
+
+      <section class="dashboard-tab" id="tab-profile" aria-labelledby="heading-profile">
+        <h1 class="heading-section" id="heading-profile">Profile Settings</h1>
+        <form class="dashboard-profile-form" id="profile-form">
+          <div class="form-group">
+            <label class="input-label" for="profile-full-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="profile-full-name" class="input-field" name="full_name" required maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label class="input-label" for="profile-username">Username <span class="required">*</span></label>
+            <input type="text" id="profile-username" class="input-field" name="username" required maxlength="30" pattern="[a-zA-Z0-9_]+" />
+          </div>
+          <div class="form-group">
+            <label class="input-label" for="profile-bio">Bio</label>
+            <textarea id="profile-bio" class="input-field" name="bio" rows="3" maxlength="500" placeholder="A brief intro about you..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="input-label" for="profile-avatar-url">Avatar URL</label>
+            <input type="url" id="profile-avatar-url" class="input-field" name="avatar_url" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn btn-primary" id="profile-save-btn">Save Profile</button>
+        </form>
+
+        <div class="form-group" style="margin-top: var(--space-10);">
+          <h2 class="input-label">Change Password</h2>
+          <form id="password-form">
+            <div class="form-group">
+              <label class="input-label" for="password-current">Current Password</label>
+              <input type="password" id="password-current" class="input-field" name="current_password" autocomplete="current-password" />
+            </div>
+            <div class="form-group">
+              <label class="input-label" for="password-new">New Password</label>
+              <input type="password" id="password-new" class="input-field" name="new_password" autocomplete="new-password" minlength="8" />
+            </div>
+            <button type="submit" class="btn btn-secondary" id="password-save-btn">Change Password</button>
+          </form>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-10);" id="twofa-section">
+          <h2 class="input-label">Two-Factor Authentication</h2>
+          <div class="twofa-status">
+            <span class="twofa-status__badge twofa-status__badge--disabled" id="twofa-badge">Disabled</span>
+            <p class="twofa-status__desc" id="twofa-desc">Add an extra layer of security by requiring a one-time code when you sign in.</p>
+          </div>
+          <div class="twofa-setup-box">
+            <button type="button" class="btn btn-secondary" id="btn-setup-2fa">Set Up 2FA</button>
+            <button type="button" class="btn btn-danger" id="btn-disable-2fa" style="display:none;">Disable 2FA</button>
+          </div>
+        </div>
+
+        <div class="dashboard-danger-zone">
+          <h2 class="dashboard-danger-zone__title">Danger Zone</h2>
+          <p class="dashboard-danger-zone__desc">Deleting your account is permanent. All your scripts, bookmarks, and data will be removed.</p>
+          <button type="button" class="btn btn-danger" id="btn-delete-account">Delete Account</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modal-delete-script" aria-hidden="true" role="dialog" aria-labelledby="modal-delete-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-delete-title">Delete Script</h2>
+        <button type="button" class="modal__close" id="modal-delete-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p>Are you sure you want to delete <strong id="modal-delete-script-name">this script</strong>? This cannot be undone.</p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn-ghost" id="modal-delete-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="modal-delete-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-delete-account" aria-hidden="true" role="dialog" aria-labelledby="modal-delete-account-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-delete-account-title">Delete Account</h2>
+        <button type="button" class="modal__close" id="modal-delete-account-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p>This action is <strong>permanent</strong>. All your scripts, bookmarks, and profile data will be deleted.</p>
+        <div class="form-group">
+          <label class="input-label" for="modal-delete-account-password">Your password</label>
+          <input type="password" id="modal-delete-account-password" class="input-field" placeholder="Enter password to confirm" autocomplete="current-password" />
+        </div>
+        <div class="form-group">
+          <label class="input-label" for="modal-delete-account-confirm">Type <strong>DELETE</strong> to confirm</label>
+          <input type="text" id="modal-delete-account-confirm" class="input-field" placeholder="Type DELETE" />
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn-ghost" id="modal-delete-account-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="modal-delete-account-confirm-btn" disabled>Delete Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Setup Modal -->
+  <div class="modal-overlay" id="modal-2fa-setup" aria-hidden="true" role="dialog" aria-labelledby="modal-2fa-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-2fa-title">Set Up Two-Factor Authentication</h2>
+        <button type="button" class="modal__close" id="modal-2fa-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body" id="twofa-step1">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:var(--space-4);">Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.).</p>
+        <div style="text-align:center;margin-bottom:var(--space-4);">
+          <img id="twofa-qr-img" src="" alt="QR Code" style="width:180px;height:180px;border-radius:8px;background:#fff;padding:8px;" />
+        </div>
+        <p style="font-size:12px;color:var(--text-faint);text-align:center;margin-bottom:var(--space-3);">Can't scan? Enter this key manually:</p>
+        <div style="text-align:center;">
+          <code id="twofa-secret-display" style="font-size:13px;background:var(--dark3);padding:8px 12px;border-radius:var(--radius);letter-spacing:2px;display:inline-block;word-break:break-all;"></code>
+        </div>
+      </div>
+      <div class="modal__body" id="twofa-step2" style="display:none;">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:var(--space-4);">Enter the 6-digit code from your authenticator app to confirm setup.</p>
+        <div class="form-group">
+          <label class="input-label" for="twofa-verify-code">Verification Code</label>
+          <input type="text" id="twofa-verify-code" class="input-field" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="000000" autocomplete="one-time-code" />
+        </div>
+      </div>
+      <div class="modal__footer" id="twofa-step1-footer">
+        <button type="button" class="btn btn-ghost" id="modal-2fa-cancel-step1">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-2fa-continue">Continue</button>
+      </div>
+      <div class="modal__footer" id="twofa-step2-footer" style="display:none;">
+        <button type="button" class="btn btn-ghost" id="btn-2fa-back">Back</button>
+        <button type="button" class="btn btn-primary" id="btn-2fa-enable">Enable 2FA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Disable Modal -->
+  <div class="modal-overlay" id="modal-2fa-disable" aria-hidden="true" role="dialog" aria-labelledby="modal-2fa-disable-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-2fa-disable-title">Disable Two-Factor Authentication</h2>
+        <button type="button" class="modal__close" id="modal-2fa-disable-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:var(--space-4);">Enter your current authenticator code or a backup code to disable 2FA.</p>
+        <div class="form-group">
+          <label class="input-label" for="twofa-disable-code">Authenticator Code or Backup Code</label>
+          <input type="text" id="twofa-disable-code" class="input-field" maxlength="8" inputmode="numeric" placeholder="000000" autocomplete="one-time-code" />
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn-ghost" id="modal-2fa-disable-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-2fa-disable-confirm">Disable 2FA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Backup Codes Modal -->
+  <div class="modal-overlay" id="modal-2fa-backup" aria-hidden="true" role="dialog" aria-labelledby="modal-2fa-backup-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 class="modal__title" id="modal-2fa-backup-title">Save Your Backup Codes</h2>
+        <button type="button" class="modal__close" id="modal-2fa-backup-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:var(--space-4);">Store these codes somewhere safe. Each code can only be used once if you lose access to your authenticator app.</p>
+        <div id="twofa-backup-codes" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-bottom:var(--space-4);font-family:monospace;font-size:13px;"></div>
+        <button type="button" class="btn btn-ghost btn--sm" id="btn-copy-backup-codes">Copy All Codes</button>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn-primary" id="modal-2fa-backup-done">I've Saved These Codes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/pwa-install.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to ChoirConnect — your choir script library." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Sign In — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <!-- API base URL -->
+  <script src="../js/config.js"></script>
+</head>
+
+<body>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- Back to home -->
+  <nav class="auth-nav" aria-label="Site navigation">
+    <a href="../index.html" class="auth-nav__link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to ChoirConnect
+    </a>
+  </nav>
+
+
+  <!-- =========================================================================
+       AUTH CARD
+       ========================================================================= -->
+  <main class="auth-card" role="main" aria-label="Sign in">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <a href="../index.html" class="auth-logo__link" aria-label="ChoirConnect home">
+        <span class="auth-logo__clef" aria-hidden="true">𝄞</span>
+        ChoirConnect
+      </a>
+    </div>
+
+    <!-- Heading -->
+    <div class="auth-heading">
+      <h1 class="auth-heading__title">Welcome Back</h1>
+      <p class="auth-heading__sub">Sign in to your account to continue</p>
+    </div>
+
+    <!-- Musical divider -->
+    <div class="auth-divider" aria-hidden="true">♪</div>
+
+    <!-- Expired session notice (shown when ?expired=1 is in the URL) -->
+    <div class="auth-info" id="auth-info" role="alert">
+      <span aria-hidden="true">⏱</span>
+      Your session expired. Please sign in again.
+    </div>
+
+    <!-- Success banner (email verified / password reset) -->
+    <div class="auth-success" id="auth-success" role="status" aria-live="polite">
+      <span aria-hidden="true">✓</span>
+      <span id="success-msg"></span>
+    </div>
+
+    <!-- Server error banner -->
+    <div class="auth-error" id="auth-error" role="alert" aria-live="polite">
+      <span class="auth-error__icon" aria-hidden="true">✕</span>
+      <span id="error-msg">Invalid email or password.</span>
+    </div>
+
+    <!-- Login form -->
+    <form class="auth-form" id="login-form" novalidate autocomplete="on">
+
+      <!-- Email -->
+      <div class="form-field">
+        <label class="form-label" for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          inputmode="email"
+          required
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span class="field-error" id="email-error" aria-live="polite">
+          Please enter a valid email address.
+        </span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-field">
+        <label class="form-label" for="password">Password</label>
+        <div class="pw-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="Your password"
+            autocomplete="current-password"
+            required
+            aria-required="true"
+            aria-describedby="password-error"
+          />
+          <button type="button" class="pw-toggle" id="toggle-pw" aria-label="Show password">
+            <!-- Eye (show) -->
+            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <!-- Eye-off (hide) -->
+            <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+        <span class="field-error" id="password-error" aria-live="polite">
+          Password is required.
+        </span>
+      </div>
+
+      <!-- Remember me + forgot -->
+      <div class="remember-row">
+        <label class="remember-label" for="remember">
+          <input type="checkbox" id="remember" name="remember" />
+          Remember me
+        </label>
+        <a href="forgot-password.html" class="forgot-link" id="forgot-pw">Forgot password?</a>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary btn--full btn-submit" id="submit-btn">
+        <span class="btn-text">Sign In</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+    </form>
+
+    <!-- Register link -->
+    <p class="auth-bottom">
+      Don't have an account?&ensp;
+      <a href="register.html">Create one free</a>
+    </p>
+
+  </main>
+
+
+  <!-- =========================================================================
+       SCRIPTS
+       ========================================================================= -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    /* =========================================================================
+       login.html — page logic
+       ========================================================================= */
+    (function () {
+      'use strict';
+
+      // ── Check for URL params ─────────────────────────────────────────────────
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('expired') === '1') {
+        document.getElementById('auth-info').classList.add('visible');
+      }
+      if (params.get('twofa_expired') === '1') {
+        const el = document.getElementById('auth-info');
+        el.textContent = '';
+        el.appendChild(Object.assign(document.createElement('span'), { ariaHidden: 'true', textContent: '⏱' }));
+        el.append(' Your 2FA session expired (10-minute limit). Please sign in again.');
+        el.classList.add('visible');
+      }
+      if (params.get('verified') === '1') {
+        const el = document.getElementById('auth-success');
+        document.getElementById('success-msg').textContent = 'Email verified! You can now sign in.';
+        el.classList.add('visible');
+      }
+      if (params.get('reset') === '1') {
+        const el = document.getElementById('auth-success');
+        document.getElementById('success-msg').textContent = 'Password reset successfully. Please sign in with your new password.';
+        el.classList.add('visible');
+      }
+
+      // ── Redirect if already authenticated ───────────────────────────────────
+      if (CV.isAuthenticated()) {
+        window.location.replace(getRedirectUrl('dashboard.html'));
+        // Return so the rest of the script doesn't wire up events unnecessarily
+        // (the redirect may take a moment on slow connections)
+      }
+
+      // ── DOM refs ─────────────────────────────────────────────────────────────
+      const form        = document.getElementById('login-form');
+      const emailInput  = document.getElementById('email');
+      const pwInput     = document.getElementById('password');
+      const togglePw    = document.getElementById('toggle-pw');
+      const remember    = document.getElementById('remember');
+      const submitBtn   = document.getElementById('submit-btn');
+      const errorBanner = document.getElementById('auth-error');
+      const errorMsg    = document.getElementById('error-msg');
+      const forgotLink  = document.getElementById('forgot-pw');
+
+      // ── Show / hide password ─────────────────────────────────────────────────
+      togglePw.addEventListener('click', () => {
+        const showing = pwInput.type === 'text';
+        pwInput.type  = showing ? 'password' : 'text';
+
+        togglePw.querySelector('.icon-eye').style.display     = showing ? '' : 'none';
+        togglePw.querySelector('.icon-eye-off').style.display = showing ? 'none' : '';
+        togglePw.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      });
+
+      // ── Forgot password ───────────────────────────────────────────────────────
+      forgotLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'forgot-password.html';
+      });
+
+      // ── Inline validation ────────────────────────────────────────────────────
+      function validateEmail() {
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        emailInput.classList.toggle('is-error', !ok && emailInput.value !== '');
+        document.getElementById('email-error').classList.toggle('visible', !ok && emailInput.value !== '');
+        return ok;
+      }
+
+      function validatePassword() {
+        const ok = pwInput.value.length > 0;
+        pwInput.classList.toggle('is-error', !ok);
+        document.getElementById('password-error').classList.toggle('visible', !ok);
+        return ok;
+      }
+
+      emailInput.addEventListener('blur', validateEmail);
+      pwInput.addEventListener('blur', validatePassword);
+
+      // Clear server error on any keystroke
+      [emailInput, pwInput].forEach((el) => {
+        el.addEventListener('input', () => hideError());
+      });
+
+      // ── Form submit ───────────────────────────────────────────────────────────
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Client-side validation pass
+        const emailOk = validateEmail();
+        const pwOk    = validatePassword();
+        if (!emailOk || !pwOk) return;
+
+        hideError();
+        setLoading(true);
+
+        try {
+          const loginResult = await CV.login({
+            email:    emailInput.value,
+            password: pwInput.value,
+            remember: remember.checked,
+          });
+
+          // 2FA required — CV.login() already initiated the redirect
+          if (loginResult?.requires_2fa) return;
+
+          // Success — navigate away (replace so back-button doesn't return to login)
+          window.location.replace(getRedirectUrl('dashboard.html'));
+
+        } catch (err) {
+          // Show the server message but never expose internal details
+          // The backend always returns generic "Invalid credentials." for auth failures
+          showError(err.message || 'Sign in failed. Please try again.');
+          setLoading(false);
+
+          // Re-focus the email field so the user can correct it
+          emailInput.focus();
+        }
+      });
+
+      // ── Helpers ──────────────────────────────────────────────────────────────
+      function setLoading(loading) {
+        submitBtn.classList.toggle('is-loading', loading);
+        submitBtn.disabled = loading;
+      }
+
+      function showError(msg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.add('visible');
+        // Scroll error into view for mobile users
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideError() {
+        errorBanner.classList.remove('visible');
+      }
+
+      /**
+       * Returns the post-login redirect URL.
+       * Validates that ?next= is same-origin to prevent open redirect attacks.
+       */
+      function getRedirectUrl(fallback) {
+        try {
+          const next = new URLSearchParams(window.location.search).get('next');
+          if (next) {
+            const url = new URL(next, window.location.origin);
+            if (url.origin === window.location.origin) return url.href;
+          }
+        } catch {
+          // Malformed URL — fall through to default
+        }
+        return fallback;
+      }
+
+    })();
+  </script>
+  <script src="../js/pwa-install.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact the ChoirConnect team — questions, feedback, bug reports, or partnerships." />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Contact Us — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/contact.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <script src="../js/config.js"></script>
+</head>
+<body>
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__brand" aria-label="ChoirConnect home">
+        <span class="navbar__logo-note" aria-hidden="true">𝄞</span>
+        <span class="navbar__logo">ChoirConnect</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+         <a href="dashboard.html" class="navbar__link">Dashboard</a>
+        <a href="browse.html"   class="navbar__link">Browse</a>
+        <a href="upload.html"   class="navbar__link">Upload</a>
+        <a href="support.html"  class="navbar__link navbar__link--cta">♥ Support</a>
+      </nav>
+      <div class="navbar__actions" id="navbar-actions">
+        <a href="login.html"    class="btn btn-secondary btn--sm" id="nav-login">Sign In</a>
+        <a href="register.html" class="btn btn-primary  btn--sm" id="nav-register">Join Free</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+  <section class="contact-hero" aria-label="Contact ChoirConnect">
+    <div class="contact-hero__glow" aria-hidden="true"></div>
+    <span class="contact-hero__icon" aria-hidden="true">✉</span>
+    <h1 class="contact-hero__title">Get in <span>Touch</span></h1>
+    <p class="contact-hero__sub">
+      Have a question, found a bug, or want to collaborate?
+      We'd love to hear from you — usually respond within 24 hours.
+    </p>
+  </section>
+
+  <!-- ── Main ──────────────────────────────────────────────────────────────── -->
+  <main class="page-body">
+    <div class="contact-main">
+
+      <!-- Info cards -->
+      <div class="contact-info-grid" aria-label="Contact information">
+        <div class="info-card">
+          <span class="info-card__icon" aria-hidden="true">📧</span>
+          <p class="info-card__title">Email Us</p>
+          <p class="info-card__body">hello@choirconnect.app</p>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon" aria-hidden="true">🎵</span>
+          <p class="info-card__title">Community</p>
+          <p class="info-card__body">Join our choir community forums for quick answers</p>
+        </div>
+        <div class="info-card">
+          <span class="info-card__icon" aria-hidden="true">⏱</span>
+          <p class="info-card__title">Response Time</p>
+          <p class="info-card__body">We reply within 24 hours on business days</p>
+        </div>
+      </div>
+
+      <!-- Contact form card -->
+      <div class="contact-card">
+
+        <!-- Form state -->
+        <div id="contact-form-wrap">
+          <h2 class="contact-card__heading">Send a Message</h2>
+
+          <!-- Error banner -->
+          <div class="contact-error" id="contact-error" role="alert">
+            <span aria-hidden="true">✕</span>
+            <span id="contact-error-msg"></span>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+
+            <div class="form-row">
+              <!-- Full name -->
+              <div class="form-field">
+                <label class="form-label" for="contact-name">Full Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  class="form-input"
+                  placeholder="Your name"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                  maxlength="100"
+                />
+                <span class="field-error" id="name-error">Please enter your name.</span>
+              </div>
+
+              <!-- Email -->
+              <div class="form-field">
+                <label class="form-label" for="contact-email">Email Address <span class="required">*</span></label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  class="form-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  inputmode="email"
+                  required
+                  aria-required="true"
+                />
+                <span class="field-error" id="email-error">Please enter a valid email.</span>
+              </div>
+            </div>
+
+            <!-- Subject -->
+            <div class="form-field">
+              <label class="form-label" for="contact-subject">Subject <span class="required">*</span></label>
+              <select id="contact-subject" class="form-input form-select" required aria-required="true">
+                <option value="">Select a topic...</option>
+                <option value="general">General Inquiry</option>
+                <option value="bug">Bug Report</option>
+                <option value="feature">Feature Request</option>
+                <option value="script">Script Issue</option>
+                <option value="partnership">Partnership</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="field-error" id="subject-error">Please select a subject.</span>
+            </div>
+
+            <!-- Message -->
+            <div class="form-field">
+              <label class="form-label" for="contact-message">Message <span class="required">*</span></label>
+              <textarea
+                id="contact-message"
+                class="form-input"
+                placeholder="Tell us what's on your mind..."
+                rows="5"
+                required
+                aria-required="true"
+                maxlength="2000"
+              ></textarea>
+              <div class="char-count">
+                <span id="char-count">0</span> / 2000
+              </div>
+              <span class="field-error" id="message-error">Please enter a message (at least 10 characters).</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn--full btn-submit" id="contact-submit">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Success state -->
+        <div class="contact-success" id="contact-success" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <p class="success-title">Message Sent!</p>
+          <p class="success-body">
+            Thanks for reaching out. We'll get back to you at <strong id="success-email"></strong> within 24 hours.
+          </p>
+          <button type="button" class="btn btn-ghost" id="send-another">Send Another Message</button>
+        </div>
+
+      </div><!-- /contact-card -->
+    </div>
+  </main>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = (window.CV_CONFIG?.apiBase || 'http://localhost:5000') + '/api';
+
+      // ── DOM refs ──────────────────────────────────────────────────────────────
+      const nameInput    = document.getElementById('contact-name');
+      const emailInput   = document.getElementById('contact-email');
+      const subjectInput = document.getElementById('contact-subject');
+      const msgInput     = document.getElementById('contact-message');
+      const submitBtn    = document.getElementById('contact-submit');
+      const formWrap     = document.getElementById('contact-form-wrap');
+      const successEl    = document.getElementById('contact-success');
+      const successEmail = document.getElementById('success-email');
+      const errorBanner  = document.getElementById('contact-error');
+      const errorMsg     = document.getElementById('contact-error-msg');
+      const charCount    = document.getElementById('char-count');
+      const sendAnother  = document.getElementById('send-another');
+
+      // ── Pre-fill if logged in ─────────────────────────────────────────────────
+      if (window.CV?.isAuthenticated?.()) {
+        const user = CV.getUser?.();
+        if (user) {
+          if (user.full_name) nameInput.value  = user.full_name;
+          if (user.email)     emailInput.value = user.email;
+        }
+      }
+
+      // ── Update navbar if logged in ────────────────────────────────────────────
+      if (window.CV?.isAuthenticated?.()) {
+        const actions = document.getElementById('navbar-actions');
+        if (actions) {
+          actions.innerHTML = `
+            <a href="dashboard.html" class="btn btn-secondary btn--sm">Dashboard</a>
+            <button class="btn btn-primary btn--sm" id="nav-logout">Sign Out</button>
+          `;
+          document.getElementById('nav-logout')?.addEventListener('click', () => CV.logout());
+        }
+      }
+
+      // ── Character counter ─────────────────────────────────────────────────────
+      msgInput.addEventListener('input', () => {
+        charCount.textContent = msgInput.value.length;
+      });
+
+      // ── Validation helpers ────────────────────────────────────────────────────
+      function showFieldError(id, show) {
+        document.getElementById(id).classList.toggle('visible', show);
+      }
+
+      function setFieldError(input, errorId, hasError) {
+        input.classList.toggle('is-error', hasError);
+        showFieldError(errorId, hasError);
+      }
+
+      function validate() {
+        let ok = true;
+
+        const nameOk = nameInput.value.trim().length >= 2;
+        setFieldError(nameInput, 'name-error', !nameOk);
+        if (!nameOk) ok = false;
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        setFieldError(emailInput, 'email-error', !emailOk);
+        if (!emailOk) ok = false;
+
+        const subjectOk = !!subjectInput.value;
+        setFieldError(subjectInput, 'subject-error', !subjectOk);
+        if (!subjectOk) ok = false;
+
+        const msgOk = msgInput.value.trim().length >= 10;
+        setFieldError(msgInput, 'message-error', !msgOk);
+        if (!msgOk) ok = false;
+
+        return ok;
+      }
+
+      // Clear errors on input
+      [nameInput, emailInput, subjectInput, msgInput].forEach((el) => {
+        el.addEventListener('input', () => {
+          el.classList.remove('is-error');
+          hideError();
+        });
+      });
+
+      function showError(msg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.add('visible');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      function hideError() { errorBanner.classList.remove('visible'); }
+
+      function setLoading(on) {
+        submitBtn.classList.toggle('is-loading', on);
+        submitBtn.disabled = on;
+      }
+
+      // ── Form submit ───────────────────────────────────────────────────────────
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideError();
+        if (!validate()) return;
+        setLoading(true);
+
+        const payload = {
+          name:    nameInput.value.trim(),
+          email:   emailInput.value.trim(),
+          subject: subjectInput.value,
+          message: msgInput.value.trim(),
+        };
+
+        try {
+          const res = await fetch(`${API_BASE}/contact`, {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.message || 'Failed to send message. Please try again.');
+          }
+
+          successEmail.textContent = payload.email;
+          formWrap.style.display   = 'none';
+          successEl.classList.add('visible');
+        } catch (err) {
+          showError(err.message || 'Something went wrong. Please try again.');
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      // ── Send another ──────────────────────────────────────────────────────────
+      sendAnother.addEventListener('click', () => {
+        document.getElementById('contact-form').reset();
+        charCount.textContent    = '0';
+        formWrap.style.display   = '';
+        successEl.classList.remove('visible');
+        nameInput.focus();
+      });
+
+    })();
+  </script>
+  <script src="../js/pwa-install.js"></script>
+</body>
+</html>

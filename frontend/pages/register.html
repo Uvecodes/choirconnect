@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your free ChoirConnect account — join the choir script library." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Create Account — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <!-- API base URL -->
+  <script src="../js/config.js"></script>
+</head>
+
+<body>
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <nav class="auth-nav" aria-label="Site navigation">
+    <a href="../index.html" class="auth-nav__link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to ChoirConnect
+    </a>
+  </nav>
+
+  <main class="auth-card" role="main" aria-label="Create account">
+
+    <div class="auth-logo">
+      <a href="../index.html" class="auth-logo__link" aria-label="ChoirConnect home">
+        <span class="auth-logo__clef" aria-hidden="true">𝄞</span>
+        ChoirConnect
+      </a>
+    </div>
+
+    <div class="auth-heading">
+      <h1 class="auth-heading__title">Create Account</h1>
+      <p class="auth-heading__sub">Join the choir script library for free</p>
+    </div>
+
+    <div class="auth-divider" aria-hidden="true">♪</div>
+
+    <div class="auth-error" id="auth-error" role="alert" aria-live="polite">
+      <span class="auth-error__icon" aria-hidden="true">✕</span>
+      <span id="error-msg">Registration failed.</span>
+    </div>
+
+    <form class="auth-form" id="register-form" novalidate autocomplete="on">
+
+      <div class="form-field">
+        <label class="form-label" for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          class="form-input"
+          placeholder="Jane Smith"
+          autocomplete="name"
+          required
+          aria-required="true"
+          aria-describedby="fullName-error"
+        />
+        <span class="field-error" id="fullName-error" aria-live="polite">Please enter your full name.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-input"
+          placeholder="janedoe"
+          autocomplete="username"
+          required
+          aria-required="true"
+          aria-describedby="username-error username-success"
+        />
+        <span class="field-error" id="username-error" aria-live="polite">3–20 characters, letters, numbers, and underscores only.</span>
+        <span class="field-success" id="username-success" aria-live="polite">Username is available.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          inputmode="email"
+          required
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span class="field-error" id="email-error" aria-live="polite">Please enter a valid email address.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="password">Password</label>
+        <div class="pw-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="Min 8 chars, uppercase + number"
+            autocomplete="new-password"
+            required
+            aria-required="true"
+            aria-describedby="password-error pw-strength"
+          />
+          <button type="button" class="pw-toggle" id="toggle-pw" aria-label="Show password">
+            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+        <div class="pw-strength" id="pw-strength" role="status">
+          <div class="pw-strength__bar">
+            <div class="pw-strength__fill" id="pw-strength-fill"></div>
+          </div>
+          <span class="pw-strength__label" id="pw-strength-label">Password strength</span>
+        </div>
+        <span class="field-error" id="password-error" aria-live="polite">Min 8 chars, must include uppercase and a number.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <div class="pw-wrap">
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            class="form-input"
+            placeholder="Re-enter password"
+            autocomplete="new-password"
+            required
+            aria-required="true"
+            aria-describedby="confirmPassword-error"
+          />
+          <button type="button" class="pw-toggle pw-toggle-confirm" id="toggle-confirm" aria-label="Show password">
+            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+        <span class="field-error" id="confirmPassword-error" aria-live="polite">Passwords must match.</span>
+      </div>
+
+      <div class="terms-row">
+        <label class="terms-label" for="terms">
+          <input type="checkbox" id="terms" name="terms" required aria-required="true" />
+          <span>I agree to the <a href="#" id="terms-link">Terms of Service</a></span>
+        </label>
+      </div>
+      <span class="field-error" id="terms-error" aria-live="polite" style="margin-top:-0.5rem">You must accept the Terms of Service.</span>
+
+      <button type="submit" class="btn btn-primary btn--full btn-submit" id="submit-btn">
+        <span class="btn-text">Create Account</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+    </form>
+
+    <p class="auth-bottom">
+      Already have an account?&ensp;
+      <a href="login.html">Sign in</a>
+    </p>
+
+  </main>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (CV.isAuthenticated()) {
+        window.location.replace(getRedirectUrl('dashboard.html'));
+      }
+
+      const form = document.getElementById('register-form');
+      const fullNameInput = document.getElementById('fullName');
+      const usernameInput = document.getElementById('username');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmInput = document.getElementById('confirmPassword');
+      const termsCheck = document.getElementById('terms');
+      const submitBtn = document.getElementById('submit-btn');
+      const errorBanner = document.getElementById('auth-error');
+      const errorMsg = document.getElementById('error-msg');
+      const pwStrengthEl = document.getElementById('pw-strength');
+      const pwStrengthFill = document.getElementById('pw-strength-fill');
+      const pwStrengthLabel = document.getElementById('pw-strength-label');
+
+      // ── Password visibility toggles ────────────────────────────────────────
+      function setupPwToggle(btnId, inputId) {
+        const btn = document.getElementById(btnId);
+        const input = document.getElementById(inputId);
+        btn.addEventListener('click', () => {
+          const showing = input.type === 'text';
+          input.type = showing ? 'password' : 'text';
+          const eye = btn.querySelector('.icon-eye');
+          const eyeOff = btn.querySelector('.icon-eye-off');
+          eye.style.display = showing ? '' : 'none';
+          eyeOff.style.display = showing ? 'none' : '';
+          btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        });
+      }
+      setupPwToggle('toggle-pw', 'password');
+      setupPwToggle('toggle-confirm', 'confirmPassword');
+
+      // ── Debounce helper ────────────────────────────────────────────────────
+      function debounce(fn, ms) {
+        let t;
+        return function (...args) {
+          clearTimeout(t);
+          t = setTimeout(() => fn.apply(this, args), ms);
+        };
+      }
+
+      // ── Password strength ──────────────────────────────────────────────────
+      function getPasswordStrength(pw) {
+        if (!pw.length) return { level: 'none', score: 0, label: '' };
+        let score = 0;
+        if (pw.length >= 8) score += 2;
+        if (pw.length >= 12) score += 1;
+        if (/[A-Z]/.test(pw)) score += 2;
+        if (/[0-9]/.test(pw)) score += 2;
+        if (/[^a-zA-Z0-9]/.test(pw)) score += 1;
+        let level, label;
+        if (score <= 2) { level = 'weak';  label = 'Weak';  }
+        else if (score <= 4) { level = 'fair';  label = 'Fair';  }
+        else { level = 'strong'; label = 'Strong'; }
+        const pct = Math.min(100, (score / 8) * 100);
+        return { level, score: pct, label };
+      }
+
+      function updatePasswordStrength() {
+        const pw = passwordInput.value;
+        if (!pw) {
+          pwStrengthEl.classList.remove('visible');
+          return;
+        }
+        pwStrengthEl.classList.add('visible');
+        const { level, score, label } = getPasswordStrength(pw);
+        pwStrengthFill.style.width = score + '%';
+        pwStrengthFill.className = 'pw-strength__fill is-' + (level === 'none' ? 'weak' : level);
+        pwStrengthLabel.textContent = level === 'none' ? '' : label;
+        pwStrengthLabel.className = 'pw-strength__label' + (level !== 'none' ? ' is-' + level : '');
+      }
+      passwordInput.addEventListener('input', updatePasswordStrength);
+      passwordInput.addEventListener('focus', updatePasswordStrength);
+
+      // ── Username validation & availability check ───────────────────────────
+      const USERNAME_REGEX = /^[a-zA-Z0-9_]{3,20}$/;
+      let usernameCheckAbort = null;
+
+      async function checkUsernameAvailability(username) {
+        const clean = (username || '').trim().toLowerCase();
+        if (!USERNAME_REGEX.test(clean)) return null;
+        if (usernameCheckAbort) usernameCheckAbort.abort();
+        usernameCheckAbort = new AbortController();
+        try {
+          const base = window.CV_CONFIG?.apiBase || 'http://localhost:5000';
+          const res = await fetch(
+            `${base}/api/auth/check-username?username=${encodeURIComponent(clean)}`,
+            { signal: usernameCheckAbort.signal }
+          );
+          const data = await res.json();
+          return data.data?.available === true;
+        } catch (err) {
+          if (err.name === 'AbortError') return null;
+          return null;
+        }
+      }
+
+      const debouncedCheckUsername = debounce(async () => {
+        const un = usernameInput.value.trim();
+        const errEl = document.getElementById('username-error');
+        const okEl = document.getElementById('username-success');
+        errEl.classList.remove('visible');
+        okEl.classList.remove('visible');
+        usernameInput.classList.remove('is-error', 'is-valid');
+        if (!un) return;
+        if (!USERNAME_REGEX.test(un)) {
+          usernameInput.classList.add('is-error');
+          errEl.textContent = '3–20 characters, letters, numbers, and underscores only.';
+          errEl.classList.add('visible');
+          return;
+        }
+        const available = await checkUsernameAvailability(un);
+        if (available === true) {
+          usernameInput.classList.add('is-valid');
+          okEl.classList.add('visible');
+        } else if (available === false) {
+          usernameInput.classList.add('is-error');
+          errEl.textContent = 'Username is already taken.';
+          errEl.classList.add('visible');
+        }
+      }, 500);
+
+      usernameInput.addEventListener('input', () => {
+        hideError();
+        debouncedCheckUsername();
+      });
+      usernameInput.addEventListener('blur', debouncedCheckUsername);
+
+      // ── Validation helpers ──────────────────────────────────────────────────
+      function validateFullName() {
+        const v = fullNameInput.value.trim();
+        const ok = v.length >= 1 && v.length <= 100;
+        fullNameInput.classList.toggle('is-error', !ok && v !== '');
+        document.getElementById('fullName-error').classList.toggle('visible', !ok && v !== '');
+        return ok;
+      }
+
+      function validateUsername() {
+        const v = usernameInput.value.trim();
+        const ok = USERNAME_REGEX.test(v);
+        const errEl = document.getElementById('username-error');
+        if (!ok) {
+          usernameInput.classList.add('is-error');
+          errEl.textContent = v.length < 3 ? 'Username must be at least 3 characters.' : '3–20 characters, letters, numbers, and underscores only.';
+          errEl.classList.add('visible');
+        } else {
+          usernameInput.classList.remove('is-error');
+          errEl.classList.remove('visible');
+        }
+        return ok;
+      }
+
+      function validateEmail() {
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        emailInput.classList.toggle('is-error', !ok && emailInput.value !== '');
+        document.getElementById('email-error').classList.toggle('visible', !ok && emailInput.value !== '');
+        return ok;
+      }
+
+      function validatePassword() {
+        const pw = passwordInput.value;
+        const hasMin = pw.length >= 8;
+        const hasUpper = /[A-Z]/.test(pw);
+        const hasNumber = /[0-9]/.test(pw);
+        const ok = hasMin && hasUpper && hasNumber;
+        passwordInput.classList.toggle('is-error', !ok && pw !== '');
+        const errEl = document.getElementById('password-error');
+        errEl.classList.toggle('visible', !ok && pw !== '');
+        return ok;
+      }
+
+      function validateConfirm() {
+        const ok = passwordInput.value === confirmInput.value && confirmInput.value !== '';
+        confirmInput.classList.toggle('is-error', !ok && confirmInput.value !== '');
+        document.getElementById('confirmPassword-error').classList.toggle('visible', !ok && confirmInput.value !== '');
+        return ok;
+      }
+
+      function validateTerms() {
+        const ok = termsCheck.checked;
+        document.getElementById('terms-error').classList.toggle('visible', !ok);
+        return ok;
+      }
+
+      fullNameInput.addEventListener('blur', validateFullName);
+      emailInput.addEventListener('blur', validateEmail);
+      passwordInput.addEventListener('input', validateConfirm);
+      passwordInput.addEventListener('blur', validatePassword);
+      confirmInput.addEventListener('input', validateConfirm);
+      confirmInput.addEventListener('blur', validateConfirm);
+
+      [fullNameInput, usernameInput, emailInput, passwordInput, confirmInput].forEach(el => {
+        el.addEventListener('input', () => hideError());
+      });
+
+      // ── Terms link (placeholder) ───────────────────────────────────────────
+      document.getElementById('terms-link')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        CV.showToast('info', 'Terms of Service', 'Coming soon. By creating an account you agree to our terms.', 5000);
+      });
+
+      // ── Form submit ───────────────────────────────────────────────────────
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fullOk = validateFullName();
+        const userOk = validateUsername();
+        const emailOk = validateEmail();
+        const pwOk = validatePassword();
+        const confirmOk = validateConfirm();
+        const termsOk = validateTerms();
+
+        if (!fullOk || !userOk || !emailOk || !pwOk || !confirmOk || !termsOk) return;
+
+        hideError();
+        setLoading(true);
+
+        try {
+          const formData = {
+            fullName: CV.sanitizeInput(fullNameInput.value),
+            username: CV.sanitizeInput(usernameInput.value),
+            email: CV.sanitizeInput(emailInput.value),
+            password: passwordInput.value,
+          };
+
+          const result = await CV.register(formData);
+
+          if (result.user && !result.requires_confirmation) {
+            window.location.replace(getRedirectUrl('dashboard.html'));
+          } else if (result.requires_confirmation) {
+            CV.showToast('info', 'Check your email', 'We sent a verification link. Please confirm your email to sign in.', 8000);
+            setLoading(false);
+            form.reset();
+            pwStrengthEl.classList.remove('visible');
+          } else {
+            throw new Error('Registration failed. Please try again.');
+          }
+        } catch (err) {
+          showError(err.message || 'Registration failed. Please try again.');
+          setLoading(false);
+        }
+      });
+
+      function setLoading(loading) {
+        submitBtn.classList.toggle('is-loading', loading);
+        submitBtn.disabled = loading;
+      }
+
+      function showError(msg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.add('visible');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideError() {
+        errorBanner.classList.remove('visible');
+      }
+
+      function getRedirectUrl(fallback) {
+        try {
+          const next = new URLSearchParams(window.location.search).get('next');
+          if (next) {
+            const url = new URL(next, window.location.origin);
+            if (url.origin === window.location.origin) return url.href;
+          }
+        } catch {}
+        return fallback;
+      }
+
+    })();
+  </script>
+  <script src="../js/pwa-install.js"></script>
+
+</body>
+</html>

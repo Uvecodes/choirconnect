@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Support ChoirConnect — help keep choir music free for everyone." />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Support Us — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/support.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <script src="../js/config.js"></script>
+
+</head>
+
+<body>
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__brand" aria-label="ChoirConnect home">
+        <span class="navbar__logo-note" aria-hidden="true">𝄞</span>
+        <span class="navbar__logo">ChoirConnect</span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Main navigation">
+         <a href="dashboard.html" class="navbar__link">Dashboard</a>
+        <a href="browse.html"             class="navbar__link">Browse</a>
+        <a href="upload.html"             class="navbar__link">Upload</a>
+        <!-- <a href="../index.html#features"  class="navbar__link">Features</a> -->
+        <a href="support.html"            class="navbar__link navbar__link--cta is-active">♥ Support</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="login.html"    class="btn btn-secondary btn--sm" id="nav-login">Sign In</a>
+        <a href="register.html" class="btn btn-primary  btn--sm" id="nav-register">Join Free</a>
+        <div id="nav-user-menu" class="hidden flex items-center gap-3">
+          <a href="dashboard.html" class="btn btn-ghost btn--sm" id="nav-username">Dashboard</a>
+          <button class="btn btn-ghost btn--sm btn--icon" onclick="CV.logout()" title="Sign out" aria-label="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+  <section class="support-hero" aria-label="Support ChoirConnect">
+    <div class="support-hero__glow" aria-hidden="true"></div>
+    <span class="support-hero__icon" aria-hidden="true">♥</span>
+    <h1 class="support-hero__title">Keep Music <span>Free</span></h1>
+    <p class="support-hero__sub">
+      ChoirConnect is free for every choir, everywhere. Your support pays for hosting,
+      development, and keeps new scripts flowing — no ads, ever.
+    </p>
+  </section>
+
+  <!-- ── Main ──────────────────────────────────────────────────────────────── -->
+  <main class="page-body">
+    <div class="support-main">
+
+      <!-- Why support notes -->
+      <div class="support-notes" aria-label="Why your support matters">
+        <div class="note-item">
+          <span class="note-item__icon" aria-hidden="true">🎵</span>
+          <p class="note-item__title">Free Forever</p>
+          <p class="note-item__body">No paywalls. Every script stays free for all choirs worldwide.</p>
+        </div>
+        <div class="note-item">
+          <span class="note-item__icon" aria-hidden="true">🌍</span>
+          <p class="note-item__title">African Voices</p>
+          <p class="note-item__body">Celebrating choir music from Nigeria, Ghana, and across the continent.</p>
+        </div>
+        <div class="note-item">
+          <span class="note-item__icon" aria-hidden="true">🚀</span>
+          <p class="note-item__title">New Features</p>
+          <p class="note-item__body">Your contribution directly funds new tools and platform improvements.</p>
+        </div>
+      </div>
+
+      <!-- Active subscription banner (shown when already subscribed) -->
+      <div class="support-sub-banner" id="sub-banner" style="display:none;">
+        <span class="support-sub-banner__icon" aria-hidden="true">✓</span>
+        <div>
+          <p class="support-sub-banner__title">You're a supporter!</p>
+          <p class="support-sub-banner__desc" id="sub-banner-desc">Thank you for keeping ChoirConnect alive.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn--sm" id="btn-cancel-sub" style="margin-left:auto;flex-shrink:0;">Cancel</button>
+      </div>
+
+      <!-- Donation card -->
+      <div class="support-card" style="margin-top: var(--space-10);">
+
+        <!-- Form state -->
+        <div id="donation-form">
+
+          <!-- Currency -->
+          <div class="currency-row">
+            <span class="currency-label" id="currency-label">Currency:</span>
+            <select class="currency-select" id="currency-select" aria-labelledby="currency-label">
+              <option value="NGN">🇳🇬 Nigerian Naira (₦)</option>
+              <option value="GHS">🇬🇭 Ghanaian Cedi (GH₵)</option>
+            </select>
+          </div>
+
+          <!-- Preset amounts -->
+          <p class="section-label">Choose a monthly plan</p>
+          <div class="amount-grid" id="amount-grid" role="group" aria-label="Subscription plans">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- Error banner -->
+          <div class="support-error" id="support-error" role="alert">
+            <span aria-hidden="true">✕</span>
+            <span id="error-msg"></span>
+          </div>
+
+          <!-- Submit -->
+          <button type="button" class="btn btn-primary btn-support" id="support-btn">
+            <span class="btn-text" id="btn-label">Subscribe Monthly</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="secure-badge" aria-label="Secure payment">
+            <span aria-hidden="true">🔒</span>
+            Secured by Flutterwave · Cancel anytime
+          </div>
+        </div><!-- /donation-form -->
+
+        <!-- Success state -->
+        <div class="support-success" id="support-success" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <p class="success-title">Thank You! ♥</p>
+          <p class="success-body" id="success-body">
+            Your generosity keeps ChoirConnect free for choirs everywhere.
+            <strong id="success-detail"></strong>
+          </p>
+          <a href="browse.html" class="btn btn-primary" style="margin-top: var(--space-2);">
+            Browse Scripts
+          </a>
+        </div>
+
+      </div><!-- /support-card -->
+    </div>
+  </main>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // ── Plan catalogue — must mirror backend PLAN_MAP keys ───────────────────
+      const PLANS = {
+        NGN: [
+          { key: 'NGN_500',  amount: 500,  label: 'Supporter',  sublabel: '₦500/mo'   },
+          { key: 'NGN_1000', amount: 1000, label: 'Patron',     sublabel: '₦1,000/mo' },
+          { key: 'NGN_2500', amount: 2500, label: 'Champion',   sublabel: '₦2,500/mo' },
+          { key: 'NGN_5000', amount: 5000, label: 'Maestro',    sublabel: '₦5,000/mo' },
+        ],
+        GHS: [
+          { key: 'GHS_20',  amount: 20,  label: 'Supporter', sublabel: 'GH₵20/mo'  },
+          { key: 'GHS_50',  amount: 50,  label: 'Patron',    sublabel: 'GH₵50/mo'  },
+          { key: 'GHS_100', amount: 100, label: 'Champion',  sublabel: 'GH₵100/mo' },
+          { key: 'GHS_200', amount: 200, label: 'Maestro',   sublabel: 'GH₵200/mo' },
+        ],
+      };
+
+      // ── State ────────────────────────────────────────────────────────────────
+      let currency    = 'NGN';
+      let selectedKey = null;
+
+      // ── DOM refs ─────────────────────────────────────────────────────────────
+      const currencySelect = document.getElementById('currency-select');
+      const amountGrid     = document.getElementById('amount-grid');
+      const supportBtn     = document.getElementById('support-btn');
+      const btnLabel       = document.getElementById('btn-label');
+      const errorBanner    = document.getElementById('support-error');
+      const errorMsg       = document.getElementById('error-msg');
+      const formEl         = document.getElementById('donation-form');
+      const successEl      = document.getElementById('support-success');
+      const successDetail  = document.getElementById('success-detail');
+      const subBanner      = document.getElementById('sub-banner');
+      const subBannerDesc  = document.getElementById('sub-banner-desc');
+
+      // ── Helpers ──────────────────────────────────────────────────────────────
+      function showError(msg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.add('visible');
+      }
+      function clearError() { errorBanner.classList.remove('visible'); }
+
+      // ── Render plan buttons ───────────────────────────────────────────────────
+      function renderPlans() {
+        amountGrid.innerHTML = '';
+        PLANS[currency].forEach((plan) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'amount-btn' + (selectedKey === plan.key ? ' is-active' : '');
+          btn.innerHTML = `<span style="font-weight:700;">${CV.escapeHtml(plan.label)}</span><br><span style="font-size:12px;opacity:0.75;">${CV.escapeHtml(plan.sublabel)}</span>`;
+          btn.dataset.key = plan.key;
+          btn.addEventListener('click', () => selectPlan(plan.key, plan.sublabel));
+          amountGrid.appendChild(btn);
+        });
+      }
+
+      function selectPlan(key, sublabel) {
+        selectedKey = key;
+        renderPlans();
+        btnLabel.textContent = `Subscribe — ${sublabel}`;
+        clearError();
+      }
+
+      // ── Currency change ───────────────────────────────────────────────────────
+      currencySelect.addEventListener('change', () => {
+        currency    = currencySelect.value;
+        selectedKey = null;
+        renderPlans();
+        btnLabel.textContent = 'Subscribe Monthly';
+      });
+
+      // ── Subscription status ───────────────────────────────────────────────────
+      async function loadSubscriptionStatus() {
+        if (!window.CV?.api?.payments) return;
+        try {
+          const data = await CV.api.payments.getStatus();
+          if (data?.is_active && subBanner) {
+            const sub     = data.subscription ?? {};
+            const plan    = sub.plan_key ?? '';
+            const expires = sub.expires_at
+              ? ` · renews ${new Date(sub.expires_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+              : '';
+            subBannerDesc.textContent = `${plan} plan active${expires}. Thank you!`;
+            subBanner.style.display = '';
+            formEl.style.display = 'none';
+          }
+        } catch { /* not subscribed or not authenticated */ }
+      }
+
+      // ── Cancel subscription ───────────────────────────────────────────────────
+      document.getElementById('btn-cancel-sub')?.addEventListener('click', async () => {
+        if (!confirm('Cancel your ChoirConnect subscription? You will lose access when the current period ends.')) return;
+        try {
+          await CV.api.payments.cancel();
+          subBanner.style.display = 'none';
+          formEl.style.display = '';
+          CV.showToast('success', 'Cancelled', 'Your subscription has been cancelled.', 4000);
+        } catch (err) {
+          CV.showToast('error', 'Error', err.message || 'Could not cancel subscription.', 4000);
+        }
+      });
+
+      // ── Handle payment redirect ───────────────────────────────────────────────
+      function checkPaymentReturn() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('payment') === 'success') {
+          const ref = params.get('ref') ?? '';
+          formEl.style.display = 'none';
+          if (successDetail) successDetail.textContent = ref ? `Transaction ref: ${ref}` : '';
+          successEl.classList.add('visible');
+          // Clean URL without reload
+          history.replaceState({}, '', window.location.pathname);
+          // Reload subscription status
+          loadSubscriptionStatus();
+        }
+      }
+
+      // ── Subscribe button ──────────────────────────────────────────────────────
+      supportBtn.addEventListener('click', async () => {
+        clearError();
+
+        if (!window.CV?.isAuthenticated?.()) {
+          window.location.href = `login.html?next=${encodeURIComponent(window.location.href)}`;
+          return;
+        }
+
+        if (!selectedKey) {
+          showError('Please select a plan to continue.');
+          return;
+        }
+
+        supportBtn.classList.add('is-loading');
+        try {
+          const data = await CV.api.payments.initiate(selectedKey);
+          const link = data?.payment_link ?? data?.link;
+          if (!link) throw new Error('No payment link returned. Please try again.');
+          window.location.href = link;
+        } catch (err) {
+          showError(err.message || 'Could not start payment. Please try again.');
+          supportBtn.classList.remove('is-loading');
+        }
+      });
+
+      // ── Init ──────────────────────────────────────────────────────────────────
+      CV.updateNavAuthState();
+      renderPlans();
+      checkPaymentReturn();
+      if (window.CV?.isAuthenticated?.()) loadSubscriptionStatus();
+
+    })();
+  </script>
+  <script src="../js/pwa-install.js"></script>
+</body>
+</html>

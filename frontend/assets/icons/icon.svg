@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0d1b2a"/>
+  <rect x="40" y="40" width="432" height="432" rx="88" fill="#7c3aed"/>
+  <!-- Beamed eighth notes -->
+  <ellipse cx="160" cy="348" rx="52" ry="36" fill="#fff"/>
+  <ellipse cx="316" cy="300" rx="52" ry="36" fill="#fff"/>
+  <rect x="200" y="140" width="22" height="208" fill="#fff"/>
+  <rect x="356" y="100" width="22" height="200" fill="#fff"/>
+  <rect x="200" y="100" width="178" height="42" fill="#fff"/>
+</svg>

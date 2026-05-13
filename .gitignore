@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/ 
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.*
+.env.example
+
+# Frontend config (contains API base URL and payment keys — never commit)
+# Copy frontend/js/config.example.js → frontend/js/config.js and fill in values
+frontend/js/config.js
+frontend/js/config.example.js
+
+# Build output
+dist/
+build/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# OS-generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Uploaded files (local dev only)
+uploads/
+
+# Project-specific ignored directories
+supabase/
+scripts/
+docs/
+tmp/
+temp/
+*.local

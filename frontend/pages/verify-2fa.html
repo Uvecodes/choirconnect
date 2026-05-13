@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Verify your identity to sign in to ChoirConnect." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Two-Factor Authentication — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <script src="../js/config.js"></script>
+
+  <style>
+    .otp-input {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      padding: 14px;
+    }
+    .backup-input {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 14px;
+    }
+    .twofa-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: var(--space-5);
+      line-height: 1.5;
+    }
+    .twofa-toggle-link {
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: var(--space-3);
+      cursor: pointer;
+    }
+    .twofa-toggle-link:hover { color: var(--purple-light); }
+  </style>
+</head>
+
+<body>
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <!-- Back to login -->
+  <nav class="auth-nav" aria-label="Site navigation">
+    <a href="login.html" class="auth-nav__link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Sign In
+    </a>
+  </nav>
+
+  <!-- =========================================================================
+       AUTH CARD
+       ========================================================================= -->
+  <main class="auth-card" role="main" aria-label="Two-factor authentication">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <a href="../index.html" class="auth-logo__link" aria-label="ChoirConnect home">
+        <span class="auth-logo__clef" aria-hidden="true">𝄞</span>
+        ChoirConnect
+      </a>
+    </div>
+
+    <!-- Heading -->
+    <div class="auth-heading">
+      <h1 class="auth-heading__title" id="page-title">Verify Your Identity</h1>
+      <p class="auth-heading__sub" id="page-subtitle">
+        Enter the 6-digit code from your authenticator app.
+      </p>
+    </div>
+
+    <!-- Musical divider -->
+    <div class="auth-divider" aria-hidden="true">♪</div>
+
+    <!-- Server error banner -->
+    <div class="auth-error" id="auth-error" role="alert" aria-live="polite">
+      <span class="auth-error__icon" aria-hidden="true">✕</span>
+      <span id="error-msg">Invalid code. Please try again.</span>
+    </div>
+
+    <!-- Verify form -->
+    <form class="auth-form" id="verify-form" novalidate autocomplete="off">
+
+      <div class="form-field">
+        <label class="form-label" for="code-input" id="code-label">Authentication Code</label>
+        <p class="twofa-hint" id="code-hint">
+          Open your authenticator app (e.g. Google Authenticator, Authy) and enter the current 6-digit code.
+        </p>
+        <input
+          type="text"
+          id="code-input"
+          name="code"
+          class="form-input otp-input"
+          placeholder="000000"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          required
+          aria-required="true"
+          aria-labelledby="code-label"
+          autofocus
+        />
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary btn--full btn-submit" id="submit-btn">
+        <span class="btn-text">Verify &amp; Sign In</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+      <!-- Toggle backup code -->
+      <span class="twofa-toggle-link" id="toggle-backup" role="button" tabindex="0"
+            aria-label="Use a backup code instead">
+        Use a backup code instead
+      </span>
+
+    </form>
+
+    <!-- Back to login -->
+    <p class="auth-bottom">
+      <a href="login.html">Sign in with a different account</a>
+    </p>
+
+  </main>
+
+
+  <!-- =========================================================================
+       SCRIPTS
+       ========================================================================= -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Redirect if already authenticated
+      if (CV.isAuthenticated()) {
+        window.location.replace('dashboard.html');
+        return;
+      }
+
+      // ── State ──────────────────────────────────────────────────────────────
+      let isBackupMode = false;
+
+      // ── DOM refs ───────────────────────────────────────────────────────────
+      const form        = document.getElementById('verify-form');
+      const codeInput   = document.getElementById('code-input');
+      const submitBtn   = document.getElementById('submit-btn');
+      const errorBanner = document.getElementById('auth-error');
+      const errorMsg    = document.getElementById('error-msg');
+      const toggleBtn   = document.getElementById('toggle-backup');
+      const subtitle    = document.getElementById('page-subtitle');
+      const codeHint    = document.getElementById('code-hint');
+
+      // ── Toggle backup code mode ────────────────────────────────────────────
+      function switchMode(backup) {
+        isBackupMode = backup;
+        if (backup) {
+          subtitle.textContent   = 'Enter one of your backup codes.';
+          codeHint.textContent   = 'Each backup code can only be used once.';
+          codeInput.className    = 'form-input backup-input';
+          codeInput.placeholder  = 'xxxxxxxx';
+          codeInput.inputMode    = 'text';
+          codeInput.maxLength    = 20;
+          toggleBtn.textContent  = 'Use authenticator code instead';
+          toggleBtn.setAttribute('aria-label', 'Use authenticator code instead');
+        } else {
+          subtitle.textContent   = 'Enter the 6-digit code from your authenticator app.';
+          codeHint.textContent   = 'Open your authenticator app (e.g. Google Authenticator, Authy) and enter the current 6-digit code.';
+          codeInput.className    = 'form-input otp-input';
+          codeInput.placeholder  = '000000';
+          codeInput.inputMode    = 'numeric';
+          codeInput.maxLength    = 6;
+          toggleBtn.textContent  = 'Use a backup code instead';
+          toggleBtn.setAttribute('aria-label', 'Use a backup code instead');
+        }
+        codeInput.value = '';
+        hideError();
+        codeInput.focus();
+      }
+
+      toggleBtn.addEventListener('click', () => switchMode(!isBackupMode));
+      toggleBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchMode(!isBackupMode); }
+      });
+
+      // Enforce digits-only for authenticator mode
+      codeInput.addEventListener('input', () => {
+        if (!isBackupMode) {
+          codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+        }
+        hideError();
+      });
+
+      // ── Form submit ────────────────────────────────────────────────────────
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const code = codeInput.value.trim();
+        if (!code) {
+          showError('Please enter your authentication code.');
+          codeInput.focus();
+          return;
+        }
+        if (!isBackupMode && code.length !== 6) {
+          showError('The authenticator code must be exactly 6 digits.');
+          codeInput.focus();
+          return;
+        }
+
+        hideError();
+        setLoading(true);
+
+        try {
+          await CV.api.twoFA.verify(code);
+
+          // Cookies are now set — fetch the user profile to populate local session
+          const userData = await CV.api.auth.getMe();
+          if (!userData) throw new Error('Could not load your profile. Please try again.');
+
+          const remember = sessionStorage.getItem('cv_2fa_remember') === '1';
+          sessionStorage.removeItem('cv_2fa_remember');
+          CV.setSession({}, userData, remember);
+
+          window.location.replace(getRedirectUrl('dashboard.html'));
+
+        } catch (err) {
+          if (err.status === 401) {
+            // Pending 2FA session expired — send back to login with a clear message
+            sessionStorage.removeItem('cv_2fa_remember');
+            window.location.href = 'login.html?twofa_expired=1';
+            return;
+          }
+          showError(err.message || 'Verification failed. Please try again.');
+          codeInput.value = '';
+          setLoading(false);
+          codeInput.focus();
+        }
+      });
+
+      // ── Helpers ────────────────────────────────────────────────────────────
+      function setLoading(loading) {
+        submitBtn.classList.toggle('is-loading', loading);
+        submitBtn.disabled = loading;
+      }
+
+      function showError(msg) {
+        errorMsg.textContent = msg;
+        errorBanner.classList.add('visible');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideError() {
+        errorBanner.classList.remove('visible');
+      }
+
+      function getRedirectUrl(fallback) {
+        try {
+          const next = new URLSearchParams(window.location.search).get('next');
+          if (next) {
+            const url = new URL(next, window.location.origin);
+            if (url.origin === window.location.origin) return url.href;
+          }
+        } catch { /* fall through */ }
+        return fallback;
+      }
+
+    })();
+  </script>
+  <script src="../js/pwa-install.js"></script>
+
+</body>
+</html>

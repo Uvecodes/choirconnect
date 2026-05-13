@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Upload your choir script to ChoirConnect — share with choirs worldwide." />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Upload Script — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/upload.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+
+  <script src="../js/config.js"></script>
+</head>
+
+<body class="upload-page">
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="../index.html" class="navbar__brand" aria-label="ChoirConnect home">
+        <span class="navbar__logo-note" aria-hidden="true">𝄞</span>
+        <span class="navbar__logo">ChoirConnect</span>
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+         <a href="dashboard.html" class="navbar__link">Dashboard</a>
+        <a href="browse.html" class="navbar__link">Browse</a>
+        <a href="upload.html" class="navbar__link" aria-current="page">Upload</a>
+        <!-- <a href="../index.html#features" class="navbar__link">Features</a> -->
+        <a href="support.html" class="navbar__link navbar__link--cta">♥ Support</a>
+      </nav>
+      <div class="navbar__actions">
+        <a href="dashboard.html" class="btn btn-ghost btn--sm" id="nav-username">My Scripts</a>
+        <button class="btn btn-ghost btn--sm btn--icon" onclick="CV.logout()" title="Sign out" aria-label="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="upload-body">
+    <div class="upload-form">
+      <h1 class="upload-form__heading">Upload a Script</h1>
+      <p class="upload-form__sub">Share your arrangement with choirs worldwide. PDF or DOCX, up to 20 MB.</p>
+
+      <form id="upload-form" novalidate>
+        <div class="upload-dropzone" id="dropzone" role="button" tabindex="0">
+          <div class="upload-dropzone__icon" aria-hidden="true">𝄞</div>
+          <p class="upload-dropzone__text">Drop your PDF or DOCX here, or click to browse</p>
+          <p class="upload-dropzone__hint">Maximum 20 MB. PDF, DOC, DOCX only.</p>
+          <input type="file" id="file-input" name="file" accept=".pdf,.doc,.docx" aria-label="Select file" />
+        </div>
+
+        <div class="upload-file-preview" id="file-preview">
+          <span class="upload-file-preview__icon" id="file-preview-icon">📄</span>
+          <div class="upload-file-preview__info">
+            <div class="upload-file-preview__name" id="file-preview-name"></div>
+            <div class="upload-file-preview__size" id="file-preview-size"></div>
+          </div>
+          <button type="button" class="upload-file-preview__remove" id="file-remove" aria-label="Remove file">&times;</button>
+        </div>
+
+        <div class="upload-field">
+          <label class="upload-field__label" for="title">Title <span class="required">*</span></label>
+          <input type="text" id="title" name="title" class="upload-field__input" placeholder="e.g. Amazing Grace" maxlength="255" />
+          <span class="upload-field__error" id="error-title">Title is required.</span>
+        </div>
+
+        <div class="upload-fields-row">
+          <div class="upload-field">
+            <label class="upload-field__label" for="composer">Composer</label>
+            <input type="text" id="composer" name="composer" class="upload-field__input" placeholder="Original composer" maxlength="100" />
+          </div>
+          <div class="upload-field">
+            <label class="upload-field__label" for="arranger">Arranger</label>
+            <input type="text" id="arranger" name="arranger" class="upload-field__input" placeholder="Who arranged it" maxlength="100" />
+          </div>
+        </div>
+
+        <div class="upload-fields-row">
+          <div class="upload-field">
+            <label class="upload-field__label" for="voice_type">Voice Type <span class="required">*</span></label>
+            <select id="voice_type" name="voice_type" class="upload-field__select" required>
+              <option value="">Select…</option>
+              <option value="SATB">SATB</option>
+              <option value="SSA">SSA</option>
+              <option value="TTB">TTB</option>
+              <option value="SSAA">SSAA</option>
+              <option value="Unison">Unison</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="upload-field__error" id="error-voice_type">Voice type is required.</span>
+          </div>
+          <div class="upload-field">
+            <label class="upload-field__label" for="genre">Genre <span class="required">*</span></label>
+            <select id="genre" name="genre" class="upload-field__select" required>
+              <option value="">Select…</option>
+              <option value="Gospel">Gospel</option>
+              <option value="Classical">Classical</option>
+              <option value="Contemporary">Contemporary</option>
+              <option value="Hymn">Hymn</option>
+              <option value="Afrobeats">Afrobeats</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="upload-field__error" id="error-genre">Genre is required.</span>
+          </div>
+        </div>
+
+        <div class="upload-fields-row">
+          <div class="upload-field">
+            <label class="upload-field__label" for="occasion">Occasion <span class="required">*</span></label>
+            <select id="occasion" name="occasion" class="upload-field__select" required>
+              <option value="">Select…</option>
+              <option value="Christmas">Christmas</option>
+              <option value="Easter">Easter</option>
+              <option value="General">General</option>
+              <option value="Funeral">Funeral</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="upload-field__error" id="error-occasion">Occasion is required.</span>
+          </div>
+          <div class="upload-field">
+            <label class="upload-field__label" for="language">Language</label>
+            <select id="language" name="language" class="upload-field__select">
+              <option value="English">English</option>
+              <option value="Latin">Latin</option>
+              <option value="French">French</option>
+              <option value="Spanish">Spanish</option>
+              <option value="Igbo">Igbo</option>
+              <option value="Yoruba">Yoruba</option>
+              <option value="Zulu">Zulu</option>
+              <option value="German">German</option>
+              <option value="Italian">Italian</option>
+              <option value="Portuguese">Portuguese</option>
+              <option value="Hebrew">Hebrew</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-field">
+          <label class="upload-field__label" for="description">Description</label>
+          <textarea id="description" name="description" class="upload-field__textarea" placeholder="Brief description of the arrangement…" maxlength="500"></textarea>
+          <span class="upload-field__hint" id="desc-counter">0 / 500</span>
+        </div>
+
+        <div class="upload-submit">
+          <button type="submit" class="btn btn-primary btn--full" id="submit-btn" disabled>
+            Publish Script
+          </button>
+          <div class="upload-progress" id="upload-progress">
+            <div class="upload-progress__bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="upload-preview" aria-label="Preview">
+      <h2 class="upload-preview__title">Preview</h2>
+      <div class="upload-preview-card" id="preview-card">
+        <div class="upload-preview-card__thumb">
+          <span class="upload-preview-card__filetype" id="preview-filetype">PDF</span>
+        </div>
+        <div class="upload-preview-card__body">
+          <div class="upload-preview-card__title" id="preview-title">Your script title will appear here</div>
+          <div class="upload-preview-card__composer" id="preview-composer"></div>
+          <div class="upload-preview-card__tags" id="preview-tags"></div>
+          <div class="upload-preview-card__stats">
+            <span>0 downloads</span>
+            <span>·</span>
+            <span>Just now</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/upload.js"></script>
+  <script src="../js/pwa-install.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!CV.protectPage()) return;
+
+      const form = document.getElementById('upload-form');
+      const fileInput = document.getElementById('file-input');
+      const dropzone = document.getElementById('dropzone');
+      const filePreview = document.getElementById('file-preview');
+      const filePreviewName = document.getElementById('file-preview-name');
+      const filePreviewSize = document.getElementById('file-preview-size');
+      const filePreviewIcon = document.getElementById('file-preview-icon');
+      const fileRemove = document.getElementById('file-remove');
+      const submitBtn = document.getElementById('submit-btn');
+      const progressWrap = document.getElementById('upload-progress');
+      const progressBar = document.getElementById('progress-bar');
+      const descCounter = document.getElementById('desc-counter');
+      const DESC_MAX = CV.UPLOAD.DESC_MAX;
+
+      let selectedFile = null;
+
+      // ── Nav ─────────────────────────────────────────────────────────────────
+      const user = CV.getUser();
+      const navUsername = document.getElementById('nav-username');
+      if (navUsername && user?.username) navUsername.textContent = user.username;
+
+      CV.initNavScroll(document.getElementById('navbar'), 60);
+
+      // ── Drag and drop ───────────────────────────────────────────────────────
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+      dropzone.addEventListener('dragover', () => dropzone.classList.add('is-dragging'));
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-dragging'));
+      dropzone.addEventListener('drop', (e) => {
+        dropzone.classList.remove('is-dragging');
+        const f = e.dataTransfer?.files?.[0];
+        if (f) handleFile(f);
+      });
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+
+      fileInput.addEventListener('change', () => {
+        const f = fileInput.files?.[0];
+        if (f) handleFile(f);
+      });
+
+      fileRemove.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectedFile = null;
+        fileInput.value = '';
+        filePreview.classList.remove('visible');
+        dropzone.style.display = '';
+        updateSubmitState();
+        updatePreview();
+      });
+
+      function handleFile(file) {
+        const ext = (file.name || '').toLowerCase().split('.').pop();
+        if (!['pdf', 'doc', 'docx'].includes(ext)) {
+          CV.showToast('error', 'Invalid file', 'Only PDF, DOC, and DOCX are allowed.', 4000);
+          return;
+        }
+        if (file.size > CV.UPLOAD.MAX_FILE_SIZE) {
+          CV.showToast('error', 'File too large', 'Maximum size is 20 MB.', 4000);
+          return;
+        }
+        selectedFile = file;
+        filePreviewName.textContent = file.name;
+        filePreviewSize.textContent = CV.formatFileSize(file.size);
+        filePreviewIcon.textContent = ext === 'pdf' ? '📄' : '📝';
+        filePreview.classList.add('visible');
+        dropzone.style.display = 'none';
+        updateSubmitState();
+        updatePreview();
+      }
+
+      // ── Live preview ─────────────────────────────────────────────────────────
+      const previewTitle = document.getElementById('preview-title');
+      const previewComposer = document.getElementById('preview-composer');
+      const previewFiletype = document.getElementById('preview-filetype');
+      const previewTags = document.getElementById('preview-tags');
+
+      function updatePreview() {
+        const title = document.getElementById('title').value.trim() || 'Your script title will appear here';
+        const composer = document.getElementById('composer').value.trim();
+        const voiceType = document.getElementById('voice_type').value;
+        const genre = document.getElementById('genre').value;
+        const occasion = document.getElementById('occasion').value;
+
+        let fileType = 'PDF';
+        if (selectedFile) {
+          const ext = (selectedFile.name || '').toLowerCase().split('.').pop();
+          fileType = (ext || 'PDF').toUpperCase();
+        }
+
+        previewTitle.textContent = title;
+        previewComposer.textContent = composer || '';
+        previewComposer.style.display = composer ? '' : 'none';
+        previewFiletype.textContent = fileType;
+
+        const tags = [voiceType, genre, occasion].filter(Boolean);
+        previewTags.innerHTML = tags.map(t => CV.renderBadge(t)).join('');
+      }
+
+      ['title', 'composer', 'voice_type', 'genre', 'occasion'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updatePreview);
+        document.getElementById(id).addEventListener('change', updatePreview);
+      });
+
+      // ── Description counter ─────────────────────────────────────────────────
+      document.getElementById('description').addEventListener('input', () => {
+        const len = document.getElementById('description').value.length;
+        descCounter.textContent = `${len} / ${DESC_MAX}`;
+        descCounter.classList.toggle('is-over', len > DESC_MAX);
+      });
+
+      // ── Validation & submit state ───────────────────────────────────────────
+      function validateField(id, validate) {
+        const el = document.getElementById(id);
+        const errEl = document.getElementById('error-' + id);
+        if (!el || !errEl) return true;
+        const ok = validate(el);
+        el.classList.toggle('is-error', !ok);
+        errEl.classList.toggle('visible', !ok);
+        return ok;
+      }
+
+      function updateSubmitState() {
+        const hasFile = !!selectedFile;
+        const hasTitle = document.getElementById('title').value.trim().length > 0;
+        const hasVoice = !!document.getElementById('voice_type').value;
+        const hasGenre = !!document.getElementById('genre').value;
+        const hasOccasion = !!document.getElementById('occasion').value;
+        submitBtn.disabled = !(hasFile && hasTitle && hasVoice && hasGenre && hasOccasion);
+      }
+
+      form.querySelectorAll('#title, #voice_type, #genre, #occasion').forEach(el => {
+        el.addEventListener('input', updateSubmitState);
+        el.addEventListener('change', updateSubmitState);
+      });
+
+      // ── Form submit ─────────────────────────────────────────────────────────
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const fd = CV.buildFormData({
+        file: selectedFile,
+        title: document.getElementById('title').value.trim(),
+        composer: document.getElementById('composer').value.trim(),
+        arranger: document.getElementById('arranger').value.trim(),
+        voice_type: document.getElementById('voice_type').value,
+        genre: document.getElementById('genre').value,
+        occasion: document.getElementById('occasion').value,
+        language: document.getElementById('language').value || 'English',
+        description: document.getElementById('description').value.trim().slice(0, DESC_MAX),
+      });
+
+        const { valid, errors } = CV.validateUpload(fd);
+        if (!valid) {
+          document.querySelectorAll('.upload-field__error').forEach(el => { el.classList.remove('visible'); });
+          document.querySelectorAll('.upload-field__input, .upload-field__select').forEach(el => { el.classList.remove('is-error'); });
+          const msgToId = {
+            'Title is required.': 'title',
+            'Voice type is required.': 'voice_type',
+            'Genre is required.': 'genre',
+            'Occasion is required.': 'occasion',
+          };
+          errors.forEach(msg => {
+            const id = msgToId[msg];
+            if (id) {
+              const errEl = document.getElementById('error-' + id);
+              const inputEl = document.getElementById(id);
+              if (errEl && inputEl) {
+                errEl.textContent = msg;
+                errEl.classList.add('visible');
+                inputEl.classList.add('is-error');
+              }
+            } else {
+              CV.showToast('error', 'Validation', msg, 4000);
+            }
+          });
+          return;
+        }
+
+        submitBtn.disabled = true;
+        progressWrap.classList.add('visible');
+        progressBar.style.width = '0%';
+
+        try {
+          const script = await CV.uploadScript(fd, {
+            onProgress: (pct) => { progressBar.style.width = pct + '%'; },
+          });
+
+          CV.showToast('success', 'Published!', 'Your script is now live.', 3000);
+
+          setTimeout(() => {
+            window.location.href = `script-detail.html?id=${script.id}`;
+          }, 2000);
+
+        } catch (err) {
+          CV.showToast('error', 'Upload failed', err.message, 5000);
+          submitBtn.disabled = false;
+          progressWrap.classList.remove('visible');
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

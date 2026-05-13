@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="auth-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Verifying your ChoirConnect email address." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0D1B2A" />
+
+  <title>Verifying Email — ChoirConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png" />
+  <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/pwa-install.css" />
+</head>
+
+<body>
+  <main class="auth-card" role="main">
+
+    <div class="auth-logo">
+      <a href="../index.html" class="auth-logo__link" aria-label="ChoirConnect home">
+        <span class="auth-logo__clef" aria-hidden="true">𝄞</span>
+        ChoirConnect
+      </a>
+    </div>
+
+    <!-- Loading -->
+    <div class="state" id="state-loading" aria-live="polite">
+      <div class="state-icon state-icon--loading" aria-hidden="true">
+        <div class="spinner"></div>
+      </div>
+      <p class="state-title">Verifying…</p>
+      <p class="state-body">Please wait while we confirm your email address.</p>
+    </div>
+
+    <!-- Success -->
+    <div class="state" id="state-success" aria-live="polite">
+      <div class="state-icon state-icon--success" aria-hidden="true">✓</div>
+      <p class="state-title">Email Verified!</p>
+      <p class="state-body">Your email has been confirmed. You can now sign in to your account.</p>
+      <a href="login.html?verified=1" class="btn btn-primary btn--full state-action">
+        Sign In
+      </a>
+    </div>
+
+    <!-- Error -->
+    <div class="state" id="state-error" aria-live="polite">
+      <div class="state-icon state-icon--error" aria-hidden="true">✕</div>
+      <p class="state-title">Link Expired</p>
+      <p class="state-body" id="error-body">
+        This verification link is invalid or has already been used.
+        Verification links expire after 24 hours.
+      </p>
+      <a href="login.html" class="btn btn-primary btn--full state-action">
+        Go to Sign In
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function show(id) {
+        ['state-loading', 'state-success', 'state-error'].forEach((s) => {
+          document.getElementById(s).classList.toggle('visible', s === id);
+        });
+      }
+
+      // Start in loading state
+      show('state-loading');
+
+      // Parse the URL hash Supabase appends: #access_token=xxx&type=signup&...
+      const hash  = new URLSearchParams(window.location.hash.slice(1));
+      const token = hash.get('access_token');
+      const type  = hash.get('type');
+
+      // Recovery links should go to reset-password, not here.
+      // If someone lands here with a recovery token, redirect them.
+      if (type === 'recovery' && token) {
+        window.location.replace('reset-password.html' + window.location.hash);
+        return;
+      }
+
+      if (!token || type !== 'signup') {
+        // No valid token — might be a direct navigation or expired link
+        show('state-error');
+        return;
+      }
+
+      // For signup verification Supabase has already set the session via the link —
+      // the access_token in the URL hash is a valid session token. We just need to
+      // confirm the session is usable (getUser call) then show success.
+      (async () => {
+        try {
+          const resp = await fetch(
+            (window.CV_CONFIG?.apiBase || 'http://localhost:5000') + '/api/auth/me',
+            { headers: { Authorization: `Bearer ${token}` } }
+          );
+          if (resp.ok) {
+            show('state-success');
+          } else {
+            show('state-error');
+          }
+        } catch {
+          show('state-error');
+        }
+      })();
+    })();
+  </script>
+  <script src="../js/pwa-install.js"></script>
+</body>
+</html>

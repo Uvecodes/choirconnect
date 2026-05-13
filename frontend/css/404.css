@@ -1,0 +1,72 @@
+/* ============================================================
+   404.css — 404 Not Found page
+   ============================================================ */
+
+/* ─── Page ───────────────────────────────────────────────── */
+.page-404 {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background glow */
+.page-404::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(124,58,237,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* ─── Content ────────────────────────────────────────────── */
+.page-404__content {
+  text-align: center;
+  position: relative; z-index: 1;
+  max-width: 480px;
+}
+
+/* ─── Big clef ───────────────────────────────────────────── */
+.page-404__clef {
+  font-size: 96px;
+  color: var(--purple-light);
+  display: block;
+  margin-bottom: var(--space-6);
+  opacity: 0.7;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ─── Heading ────────────────────────────────────────────── */
+.page-404__title {
+  font-size: 36px; font-weight: 900; color: #fff;
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, #fff 40%, var(--purple-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.page-404__subtitle {
+  font-size: 15px; color: var(--text-muted);
+  line-height: 1.7; margin-bottom: var(--space-5);
+}
+
+.page-404__code {
+  font-size: 12px; color: var(--text-faint);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: var(--space-8);
+  font-family: 'Poppins', monospace;
+}
+
+/* ─── Button ─────────────────────────────────────────────── */
+.page-404__content .btn { padding: 13px 32px; font-size: 14px; }
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .page-404__clef  { font-size: 72px; }
+  .page-404__title { font-size: 26px; }
+}
