@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'v1.0.1.0.1.1';
+const CACHE_VERSION = 'v1.0.1.0.1.2';
 const CACHE_NAME    = `choirconnect-${CACHE_VERSION}`;
 
 const STATIC_URLS = [
@@ -10,7 +10,7 @@ const STATIC_URLS = [
   './browse.html',
   './manifest.json',
   './offline.html',
-  // Pages
+  // Pages 
   './pages/browse.html',
   './pages/dashboard.html',
   './pages/login.html',
