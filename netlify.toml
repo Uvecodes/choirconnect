@@ -1,0 +1,8 @@
+[build]
+  publish = "frontend"
+  command = "echo \"window.CV_CONFIG = { apiBase: '$API_BASE', env: 'production', flutterwaveKey: '$FLUTTERWAVE_PUBLIC_KEY', flutterwavePlans: {} };\" > frontend/js/config.js"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

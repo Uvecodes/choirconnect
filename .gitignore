@@ -10,7 +10,7 @@ node_modules/
 
 # Frontend config (contains API base URL and payment keys — never commit)
 # Copy frontend/js/config.example.js → frontend/js/config.js and fill in values
-frontend/js/config.js
+
 frontend/js/config.example.js
 
 # Build output
