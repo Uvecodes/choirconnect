@@ -222,6 +222,16 @@
   .script-detail-action-card { position: static; }
   .script-detail-body { padding: var(--space-6) var(--space-4); }
 }
+@media (max-width: 600px) {
+  .script-detail-title { font-size: 22px; }
+  .script-detail-actions-row { grid-template-columns: 1fr; }
+  .script-detail-related-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .script-detail-body { padding: var(--space-4) var(--space-3); }
+  .script-detail-related-grid { grid-template-columns: 1fr; }
+  .sd-review-form__stars { flex-direction: column; align-items: flex-start; }
+}
 
 /* ─── Ratings & Comments ─────────────────────────────────── */
 .sd-engage {

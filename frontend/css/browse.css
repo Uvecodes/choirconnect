@@ -273,3 +273,7 @@
 @media (max-width: 500px) {
   .browse-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 }
+@media (max-width: 360px) {
+  .browse-grid { grid-template-columns: 1fr; }
+  .browse-body { padding: var(--space-4) var(--space-3); }
+}

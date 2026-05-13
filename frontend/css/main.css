@@ -97,6 +97,7 @@ a { color: inherit; }
   border-radius: var(--radius);
   cursor: pointer;
   padding: 10px 20px;
+  min-height: 44px;
   transition: opacity var(--ease), transform var(--ease), background var(--ease);
   white-space: nowrap;
   position: relative;
@@ -132,9 +133,9 @@ a { color: inherit; }
   color: #fff;
 }
 
-.btn--sm   { font-size: 12px; padding: 7px 14px; }
+.btn--sm   { font-size: 12px; padding: 7px 14px; min-height: 36px; }
 .btn--full { width: 100%; }
-.btn--icon { padding: 0; width: 34px; height: 34px; flex-shrink: 0; }
+.btn--icon { padding: 0; width: 40px; height: 40px; min-height: 40px; flex-shrink: 0; }
 .btn--icon svg { pointer-events: none; }
 
 /* Loading state */
@@ -380,6 +381,12 @@ textarea.input-field { min-height: 80px; }
   .navbar__nav { display: none; }
   .nav-toggle  { display: flex; }
   .navbar__inner { padding: 0 var(--space-4); }
+  .page-body { padding: var(--space-6) var(--space-4); }
+}
+@media (max-width: 480px) {
+  .navbar__actions .btn--sm { font-size: 11px; padding: 6px 10px; }
+  .modal--sm { max-width: calc(100vw - 32px); }
+  .toast-container { right: var(--space-4); bottom: var(--space-4); max-width: calc(100% - 32px); }
 }
 
 /* ─── Notification bell ──────────────────────────────────── */

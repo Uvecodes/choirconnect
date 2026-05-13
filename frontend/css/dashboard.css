@@ -265,6 +265,13 @@
   .dashboard-sidebar { position: static; }
   .dashboard-stats { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 600px) {
+  .dashboard-script-item { flex-wrap: wrap; }
+  .dashboard-script-item__actions { width: 100%; justify-content: flex-end; }
+  .dashboard-bookmarks-grid { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 500px) {
   .dashboard-stats { grid-template-columns: 1fr; }
+  .dashboard-bookmarks-grid { grid-template-columns: 1fr; }
+  .twofa-setup-box { flex-direction: column; }
 }

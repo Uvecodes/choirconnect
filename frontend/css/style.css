@@ -173,4 +173,57 @@
     .social-icon:hover { border-color: #7c3aed; color: #a855f7; }
     .footer-divider { border: none; border-top: 1px solid #1a1830; margin: 0 0 24px; }
     .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #4b5563; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .articles-grid  { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .brokers-grid   { grid-template-columns: repeat(2, 1fr); }
+      .innovation-inner { gap: 48px; }
+      .testimonials-inner { gap: 40px; }
+      .features-inner { gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px 50px; }
+      .hero h1 { font-size: 38px; }
+      .hero-coin { display: none; }
+      .partners { padding: 24px 20px; }
+      .partners-inner { flex-wrap: wrap; gap: 16px; justify-content: center; }
+      .articles { padding: 60px 20px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .articles-toolbar { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .brokers { padding: 40px 20px 60px; }
+      .innovation { padding: 60px 20px; }
+      .innovation-inner { grid-template-columns: 1fr; gap: 40px; }
+      .innovation-left h2 { font-size: 34px; }
+      .big-number { font-size: 60px; }
+      .testimonials { padding: 60px 20px; }
+      .testimonials-inner { grid-template-columns: 1fr; gap: 40px; }
+      .features { padding: 60px 20px; }
+      .features-inner { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 40px 20px 24px; }
+      .footer-top { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 16px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 14px; }
+      .articles { padding: 48px 16px; }
+      .articles-header h2 { font-size: 28px; }
+      .brokers { padding: 32px 16px 48px; }
+      .brokers-grid { grid-template-columns: 1fr; }
+      .testi-cards { grid-template-columns: 1fr; }
+      .testi-card.wide { grid-column: span 1; }
+      .innovation { padding: 48px 16px; }
+      .testimonials { padding: 48px 16px; }
+      .testi-right h2 { font-size: 30px; }
+      .features { padding: 48px 16px; }
+      .features-left h2 { font-size: 24px; }
+      footer { padding: 32px 16px 20px; }
+      .footer-nav { flex-wrap: wrap; gap: 16px; }
+    }
   

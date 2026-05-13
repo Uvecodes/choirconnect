@@ -222,9 +222,14 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 }
 
 /* ─── Responsive ─────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .contact-hero__title { font-size: 32px; }
-  .contact-info-grid   { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+  .contact-hero__title { font-size: 36px; }
+  .contact-info-grid   { grid-template-columns: 1fr 1fr; }
   .form-row            { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .contact-hero__title { font-size: 30px; }
+  .contact-hero        { padding: var(--space-10) var(--space-4) var(--space-6); }
+  .contact-info-grid   { grid-template-columns: 1fr; }
   .contact-card        { padding: var(--space-5); }
 }
