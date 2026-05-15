@@ -48,8 +48,23 @@
           </svg>
         </button>
       </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+    <nav class="nav-drawer__links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="upload.html">Upload</a>
+      <a href="support.html">♥ Support</a>
+    </nav>
+    <div class="nav-drawer__actions">
+      <button type="button" class="btn btn-secondary btn--full" onclick="CV.logout()">Sign Out</button>
+    </div>
+  </div>
 
   <div class="upload-body">
     <div class="upload-form">
@@ -405,6 +420,7 @@
         }
       });
 
+    CV.initMobileMenu('#nav-toggle', '#nav-drawer');
     })();
   </script>
 

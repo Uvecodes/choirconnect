@@ -652,5 +652,6 @@
   // Load 2FA status the first time the profile tab is opened
   document.querySelector('[data-tab="profile"]')?.addEventListener('click', load2FAStatus, { once: true });
 
+  CV.initMobileMenu('#nav-toggle', '#nav-drawer');
   fetchDashboardData();
 })(window.CV);

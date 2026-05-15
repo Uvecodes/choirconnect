@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'v1.0.1.0.1.2';
+const CACHE_VERSION = 'v1.0.1.0.1.3';
 const CACHE_NAME    = `choirconnect-${CACHE_VERSION}`;
 
 const STATIC_URLS = [

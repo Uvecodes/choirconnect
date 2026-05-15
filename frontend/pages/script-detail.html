@@ -52,8 +52,24 @@
           </button>
         </div>
       </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <div class="nav-drawer" id="nav-drawer" aria-label="Mobile navigation">
+    <nav class="nav-drawer__links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="upload.html">Upload</a>
+      <a href="support.html">♥ Support</a>
+    </nav>
+    <div class="nav-drawer__actions">
+      <a href="login.html" class="btn btn-secondary">Sign In</a>
+      <a href="register.html" class="btn btn-primary">Join Free</a>
+    </div>
+  </div>
 
   <main class="script-detail-body" id="main-content">
     <div id="content-loading" class="script-detail-loading">
@@ -492,6 +508,7 @@
         }
       }
 
+    CV.initMobileMenu('#nav-toggle', '#nav-drawer');
     })();
   </script>
 
